@@ -258,6 +258,22 @@ std::vector<glm::vec3> Cube::genColors(const JBTypes::Color &color) {
     return getBasicColorsFullyCube();
 }
 
+std::vector<glm::vec3> Cube::genExitColors(const JBTypes::Color &color, size_t exitFace) {
+    constexpr size_t vecsPerFace = 6;
+    constexpr float tint = 0.3f;
+    const auto exitColors = genColors(color);
+    const auto ordinaryColors = getBasicColorsFullyCube();
+    std::vector<glm::vec3> colors{};
+    for (size_t i = 0; i < exitColors.size(); ++i) {
+        colors.push_back(
+            i / vecsPerFace == exitFace
+                ? exitColors[i]
+                : ordinaryColors[i] * (1.f - tint) + exitColors[i] * tint
+        );
+    }
+    return colors;
+}
+
 std::vector<glm::vec3> Cube::getBasicPosFullyCube() {
     // order : 1 2 6 5 4 3
     return Utility::GLfloatListToGlmVec3(

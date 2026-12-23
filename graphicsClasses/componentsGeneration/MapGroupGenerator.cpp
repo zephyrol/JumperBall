@@ -60,12 +60,31 @@ Mesh_sptr MapGroupGenerator::genBlock(const CstBlock_sptr &block, short dynamics
         return translation;
     };
 
-    const CstGeometricShape_sptr blockShape = std::make_shared<const Cube>(
-        block->getColor(),
-        getTranslation(),
-        glm::mat4(1.f),
-        boolSidesInfo
-    );
+    // An exit works on one face only: find out whether this block is an exit, and which face it is.
+    size_t exitFace = numberOfFaces;
+    size_t numberOfOtherFaces = 0;
+    for (size_t i = 0; i < numberOfFaces; ++i) {
+        if (block->isExitOnAnotherFace(JBTypesMethods::integerAsDirection(static_cast<unsigned int>(i)))) {
+            ++numberOfOtherFaces;
+        } else {
+            exitFace = i;
+        }
+    }
+    const auto isExit = numberOfOtherFaces == numberOfFaces - 1;
+
+    const CstGeometricShape_sptr blockShape = isExit
+        ? std::make_shared<const Cube>(
+            Cube::genExitColors(block->getColor(), exitFace),
+            getTranslation(),
+            glm::mat4(1.f),
+            boolSidesInfo
+        )
+        : std::make_shared<const Cube>(
+            block->getColor(),
+            getTranslation(),
+            glm::mat4(1.f),
+            boolSidesInfo
+        );
 
     vecCstGeometricShape_sptr geometricShapes{};
     geometricShapes.push_back(blockShape);

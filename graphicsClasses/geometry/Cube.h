@@ -47,6 +47,14 @@ public:
 
     virtual std::vector<glm::vec3> genColors(const std::vector<glm::vec3> &colors) const override;
 
+    /**
+     * Colors of an exit cube: the exit face keeps the full exit color, the five other faces look like
+     * an ordinary block lightly tinted with that color, so that the cube shows where the exit is.
+     * @param color Exit color (red when locked, green when unlocked).
+     * @param exitFace Index of the exit face (same order as the sides: N, S, E, W, U, D).
+     */
+    static std::vector<glm::vec3> genExitColors(const JBTypes::Color &color, size_t exitFace);
+
 private:
 
     const std::array<bool, 6> _sides;
