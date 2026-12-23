@@ -376,6 +376,87 @@ Tutorial_uptr Menu::createTutorial(size_t level,
                 HintTutorial::Dismiss::AfterDelay,
                 0.3f
             ));
+        case TutorialKind::PadTrap:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Not every pad helps:", "jump over this one!"},
+                {"Tous les tremplins n'aident", "pas : sautez celui-ci !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
+        case TutorialKind::PadDirection:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"A pad throws you the way", "you were going!"},
+                {"Un tremplin vous lance", "dans votre direction !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::PadBackstop:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"A wall ahead cuts", "the flight short!"},
+                {"Un mur devant raccourcit", "le vol !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::PadWall:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Pads work on walls too:", "three blocks up!"},
+                {"Les tremplins marchent", "aussi sur les murs !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        case TutorialKind::PadOrJump:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Pad: three blocks.", "Jump: two. Choose!"},
+                {"Tremplin : trois blocs.", "Saut : deux. Choisissez !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::PadUnder:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Under a block, a pad", "flings you further!"},
+                {"Sous un bloc, un tremplin", "lance plus loin !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::PadIntro:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Roll onto a jump pad:", "it throws you far ahead!"},
+                {"Roulez sur un tremplin :", "il vous lance loin devant !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay,
+                0.3f
+            ));
+        case TutorialKind::HiddenExit:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"The exit may be hidden", "on another face!"},
+                {"La sortie peut se cacher", "sur une autre face !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::Brittle:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"This block will fall.", "Don't stop on it!"},
+                {"Ce bloc va tomber.", "Ne restez pas dessus !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::WallFall:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"On a wall, a jump falls", "towards the wall. Try it!"},
+                {"Sur un mur, un saut retombe", "vers le mur. Essayez !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
         case TutorialKind::ComeDown:
             return std::unique_ptr<Tutorial>(new HintTutorial(
                 movableObject,

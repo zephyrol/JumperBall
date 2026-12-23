@@ -10,7 +10,7 @@
 #include <map>
 #include <set>
 
-enum class TutorialKind { Movement, Keys, Jump, Faces, LookDown, Climb, SpikedEdges, Clocks, HiddenKey, JumpSpikes, ClockFirst, ClimbColumn, Race, NoRails, IceJump, JumpLength, HiddenAround, LostFace, ComeDown, ClimbAny, StepDown, UpDown, Sideways, RoundCorner, JumpDown, FallUp, LookBeforeJump, JumpEnd, WallJump, WallGap, UnderJump, FallUpAgain, Fence, CoinRush, Hurry };
+enum class TutorialKind { Movement, Keys, Jump, Faces, LookDown, Climb, SpikedEdges, Clocks, HiddenKey, JumpSpikes, ClockFirst, ClimbColumn, Race, NoRails, IceJump, JumpLength, HiddenAround, LostFace, ComeDown, ClimbAny, StepDown, UpDown, Sideways, RoundCorner, JumpDown, FallUp, LookBeforeJump, JumpEnd, WallJump, WallGap, UnderJump, FallUpAgain, Fence, CoinRush, Hurry, PadTrap, PadDirection, PadBackstop, PadWall, PadOrJump, PadUnder, PadIntro, HiddenExit, Brittle, WallFall };
 
 static const std::map<size_t, TutorialKind> tutorialLevels{
     {1, TutorialKind::Movement},
@@ -25,49 +25,51 @@ static const std::map<size_t, TutorialKind> tutorialLevels{
     {129, TutorialKind::Jump},
     {130, TutorialKind::JumpLength},
     {131, TutorialKind::JumpSpikes},
-    {132, TutorialKind::Jump},
-    {133, TutorialKind::JumpSpikes},
     {135, TutorialKind::ClockFirst},
     {137, TutorialKind::JumpLength},
-    {138, TutorialKind::Race},
+    {138, TutorialKind::Climb},
     {139, TutorialKind::Climb},
-    {140, TutorialKind::Climb},
-    {141, TutorialKind::ClimbAny},
-    {142, TutorialKind::ComeDown},
-    {143, TutorialKind::StepDown},
-    {144, TutorialKind::ComeDown},
-    {145, TutorialKind::UpDown},
-    {146, TutorialKind::ClimbColumn},
+    {140, TutorialKind::ClimbAny},
+    {141, TutorialKind::ComeDown},
+    {142, TutorialKind::StepDown},
+    {143, TutorialKind::UpDown},
+    {145, TutorialKind::Hurry},
     {147, TutorialKind::Sideways},
     {148, TutorialKind::RoundCorner},
     {150, TutorialKind::WallJump},
     {151, TutorialKind::WallGap},
     {152, TutorialKind::NoRails},
     {153, TutorialKind::UnderJump},
-    {154, TutorialKind::Faces},
+    {154, TutorialKind::HiddenExit},
     {155, TutorialKind::Race},
-    {157, TutorialKind::HiddenAround},
+    {157, TutorialKind::HiddenKey},
     {158, TutorialKind::JumpDown},
     {159, TutorialKind::FallUp},
     {160, TutorialKind::FallUp},
     {161, TutorialKind::LostFace},
     {162, TutorialKind::LookDown},
-    {163, TutorialKind::HiddenKey},
-    {164, TutorialKind::JumpEnd},
-    {165, TutorialKind::FallUpAgain},
-    {168, TutorialKind::LookBeforeJump},
-    {171, TutorialKind::Fence},
-    {174, TutorialKind::Hurry},
-    {175, TutorialKind::WallJump},
-    {177, TutorialKind::LookBeforeJump},
-    {179, TutorialKind::ClockFirst},
-    {224, TutorialKind::IceJump}
+    {163, TutorialKind::Hurry},
+    {164, TutorialKind::HiddenAround},
+    {165, TutorialKind::JumpEnd},
+    {166, TutorialKind::FallUpAgain},
+    {169, TutorialKind::LookBeforeJump},
+    {172, TutorialKind::Hurry},
+    {173, TutorialKind::Fence},
+    {180, TutorialKind::PadIntro},
+    {181, TutorialKind::PadOrJump},
+    {182, TutorialKind::Fence},
+    {184, TutorialKind::PadTrap},
+    {186, TutorialKind::PadDirection},
+    {191, TutorialKind::Hurry},
+    {197, TutorialKind::Hurry},
+    {200, TutorialKind::Brittle},
+    {232, TutorialKind::IceJump}
 };
 
 // Levels on which the hint "The exit is on another face!" can appear (the first 60 of the campaign).
 static constexpr size_t exitFaceHintFirstLevel = 121;
 static constexpr size_t exitFaceHintLastLevel = 180;
 // Levels of that range where the exit hints are switched off (a race where the locked exit lies on the way).
-static const std::set<size_t> exitFaceHintExcludedLevels{174};
+static const std::set<size_t> exitFaceHintExcludedLevels{145, 163, 172, 191, 197};
 
 #endif  // TUTORIALLEVELS_H
