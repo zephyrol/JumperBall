@@ -471,8 +471,10 @@ Tutorial_uptr Menu::createTutorial(size_t level,
     };
 
     auto levelTutorial = createLevelTutorial();
-    if (level < exitFaceHintFirstLevel || level > exitFaceHintLastLevel ||
-        exitFaceHintExcludedLevels.count(level) > 0) {
+    const bool isInHintRange = level >= exitFaceHintFirstLevel && level <= exitFaceHintLastLevel;
+    const bool hasExitHints = (isInHintRange && exitFaceHintExcludedLevels.count(level) == 0) ||
+                         exitFaceHintExtraLevels.count(level) > 0;
+    if (!hasExitHints) {
         return levelTutorial;
     }
     // On these levels, also tell the player when the ball stands on a wrong face of the exit block.
