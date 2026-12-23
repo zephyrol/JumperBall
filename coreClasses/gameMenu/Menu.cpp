@@ -15,12 +15,15 @@
 #include "gameMenu/pages/SuccessPage.h"
 #include "gameMenu/pages/TitlePage.h"
 #include "gameMenu/pages/ValidationPage.h"
+#include "pages/tutorials/ExitFaceTutorial.h"
 #include "pages/tutorials/FacesTutorial.h"
+#include "pages/tutorials/HintTutorial.h"
 #include "pages/tutorials/JumpTutorial.h"
 #include "pages/tutorials/KeysTutorial.h"
 #include "pages/tutorials/LookDownTutorial.h"
 #include "pages/tutorials/MovementTutorial.h"
 #include "pages/tutorials/Tutorial.h"
+#include "pages/tutorials/TutorialLevels.h"
 
 Menu::Menu(Player_sptr player,
            Page_sptr successPage,
@@ -121,34 +124,280 @@ Tutorial_uptr Menu::createTutorial(size_t level,
                                    bool isUsingEnglish,
                                    bool isUsingTouchScreen,
                                    bool isLeftRightReverted) {
-    std::map<size_t, std::function<Tutorial_uptr()>> tutorialFactory{
-        {1,
-         [movableObject, isUsingEnglish, isUsingTouchScreen, isLeftRightReverted]() {
-             return std::unique_ptr<Tutorial>(new MovementTutorial(movableObject, isUsingEnglish,
-                                                                   isUsingTouchScreen, isLeftRightReverted));
-         }},
-        {2,
-         [movableObject, isUsingEnglish]() {
-             return std::unique_ptr<Tutorial>(new KeysTutorial(movableObject, isUsingEnglish));
-         }},
-        {3,
-         [movableObject, isUsingEnglish, isUsingTouchScreen]() {
-             return std::unique_ptr<Tutorial>(
-                 new JumpTutorial(movableObject, isUsingEnglish, isUsingTouchScreen));
-         }},
-        {5,
-         [movableObject, isUsingEnglish]() {
-             return std::unique_ptr<Tutorial>(new FacesTutorial(movableObject, isUsingEnglish));
-         }},
-        {8, [movableObject, isUsingEnglish, isUsingTouchScreen, camera]() {
-             return std::unique_ptr<Tutorial>(
-                 new LookDownTutorial(movableObject, camera, isUsingEnglish, isUsingTouchScreen));
-         }}};
-    const auto tutorialIterator = tutorialFactory.find(level);
-    if (tutorialIterator == tutorialFactory.cend()) {
-        return nullptr;
+    const auto createLevelTutorial = [&]() -> Tutorial_uptr {
+        const auto tutorialIterator = tutorialLevels.find(level);
+        if (tutorialIterator == tutorialLevels.cend()) {
+            return nullptr;
+        }
+        switch (tutorialIterator->second) {
+        case TutorialKind::Movement:
+            return std::unique_ptr<Tutorial>(new MovementTutorial(movableObject, isUsingEnglish,
+                                                                  isUsingTouchScreen, isLeftRightReverted));
+        case TutorialKind::Keys:
+            return std::unique_ptr<Tutorial>(new KeysTutorial(movableObject, isUsingEnglish));
+        case TutorialKind::Jump:
+            return std::unique_ptr<Tutorial>(
+                new JumpTutorial(movableObject, isUsingEnglish, isUsingTouchScreen));
+        case TutorialKind::Faces:
+            return std::unique_ptr<Tutorial>(new FacesTutorial(movableObject, isUsingEnglish));
+        case TutorialKind::LookDown:
+            return std::unique_ptr<Tutorial>(
+                new LookDownTutorial(movableObject, camera, isUsingEnglish, isUsingTouchScreen));
+        case TutorialKind::Climb:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Walk into the block", "to climb its side!"},
+                {"Avancez contre le bloc", "pour monter dessus !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        case TutorialKind::SpikedEdges:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Spikes on the sides!", "Don't go over the edge!"},
+                {"Des pics sur les bords !", "Ne d;passez pas le bord !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::Clocks:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Clocks give you", "30 more seconds!"},
+                {"Les horloges donnent", "30 secondes de plus !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::HiddenKey:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"A key is hidden!", "Look around!"},
+                {"Une cl; est cach;e !", "Cherchez autour !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        case TutorialKind::JumpSpikes:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Jump over the spikes!", isUsingTouchScreen ? "Tap on screen to jump!" : "Press space to jump!"},
+                {"Sautez les pics !", isUsingTouchScreen ? "Tapez sur l';cran" : "Appuyez sur espace"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
+        case TutorialKind::ClockFirst:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Short on time?", "Take the clock first!"},
+                {"Peu de temps ?", "Prenez d'abord l'horloge !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::ClimbColumn:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Walk into a column", "to climb it!"},
+                {"Avancez contre une colonne", "pour y monter !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        case TutorialKind::Race:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Hurry! Grab the clocks", "to gain more time!"},
+                {"Vite ! Prenez les horloges", "pour gagner du temps !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::NoRails:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"No spikes on the edges:", "you can roll over them!"},
+                {"Pas de pics sur les bords :", "vous pouvez les franchir !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        case TutorialKind::IceJump:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Ice: you can't stop.", "Jump to get off!"},
+                {"Glace : impossible de freiner.", "Sautez pour en sortir !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
+        case TutorialKind::JumpLength:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"A jump clears one block", "or one gap. No more!"},
+                {"Un saut franchit un bloc", "ou un trou. Pas plus !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
+        case TutorialKind::HiddenAround:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Something is hidden!", "Look under and behind."},
+                {"Quelque chose est cach; !", "Cherchez dessous et autour."},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        case TutorialKind::LostFace:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Lost? Roll back over", "the edge you came from."},
+                {"Perdu ? Repassez le bord", "que vous venez de franchir."},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::ClimbAny:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Walls can be climbed", "from any direction!"},
+                {"Les murs se grimpent", "dans tous les sens !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        case TutorialKind::StepDown:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"To go down a step,", "roll over its edge."},
+                {"Pour descendre une marche,", "roulez par-dessus le bord."},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        case TutorialKind::UpDown:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Up one side,", "down the other!"},
+                {"Montez d'un bord,", "descendez de l'autre !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        case TutorialKind::Sideways:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"On a wall, turn and", "roll sideways too!"},
+                {"Sur un mur, on peut", "aussi aller de travers !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::RoundCorner:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Keep rolling sideways", "to go round the corner!"},
+                {"Continuez de travers", "pour passer le coin !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::JumpDown:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Jump off an edge to land", "on what is below!"},
+                {"Sautez d'un bord pour", "atterrir plus bas !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
+        case TutorialKind::FallUp:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Under a block, a jump", "makes you fall upwards!"},
+                {"Sous un bloc, un saut", "fait tomber vers le haut !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::LookBeforeJump:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Look down before", "you jump off!"},
+                {"Regardez en bas avant", "de sauter dans le vide !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
+        case TutorialKind::JumpEnd:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Jump from the very end", "of each slab!"},
+                {"Sautez depuis le bout", "de chaque dalle !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
+        case TutorialKind::WallJump:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"On a wall too, a jump", "clears one block!"},
+                {"Sur un mur aussi, un saut", "franchit un bloc !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
+        case TutorialKind::WallGap:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"On a wall, jump sideways", "to cross a gap!"},
+                {"Sur un mur, sautez de", "travers par-dessus le vide !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
+        case TutorialKind::UnderJump:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Under a block too,", "a jump clears a gap!"},
+                {"Sous un bloc aussi,", "un saut franchit un trou !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnJump
+            ));
+        case TutorialKind::FallUpAgain:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Jump again from below:", "you fall up once more!"},
+                {"Sautez encore d'en dessous :", "vous retombez vers le haut !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::Fence:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Fenced in?", "Try another face!"},
+                {"Bloqu; ?", "Essayez une autre face !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        case TutorialKind::CoinRush:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"No key here: grab all", "the coins, then exit!"},
+                {"Pas de cl; : ramassez", "tout, puis sortez !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::Hurry:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Hurry up!", ""},
+                {"D;p^echez-vous !", ""},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay,
+                0.3f
+            ));
+        case TutorialKind::ComeDown:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"To come back down,", "roll over the top edge."},
+                {"Pour redescendre,", "passez le bord du haut."},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
+        default:
+            return nullptr;
     }
-    return tutorialIterator->second();
+    };
+
+    auto levelTutorial = createLevelTutorial();
+    if (level < exitFaceHintFirstLevel || level > exitFaceHintLastLevel ||
+        exitFaceHintExcludedLevels.count(level) > 0) {
+        return levelTutorial;
+    }
+    // On these levels, also tell the player when the ball stands on a wrong face of the exit block.
+    return std::unique_ptr<Tutorial>(
+        new ExitFaceTutorial(std::move(levelTutorial), movableObject, isUsingEnglish)
+    );
 }
 
 void Menu::setBackgroundMap(CstItemsContainer_sptr itemsContainer,

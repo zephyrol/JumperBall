@@ -153,6 +153,8 @@ set(SOURCES
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/KeysTutorial.cpp
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/JumpTutorial.cpp
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/FacesTutorial.cpp
+    ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/HintTutorial.cpp
+    ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/ExitFaceTutorial.cpp
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/LookDownTutorial.cpp
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/InGamePage.cpp
     ${CMAKE_SOURCE_DIR}/coreClasses/player/Player.cpp
@@ -309,6 +311,9 @@ set(HEADERS
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/KeysTutorial.h
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/JumpTutorial.h
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/FacesTutorial.h
+    ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/HintTutorial.h
+    ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/ExitFaceTutorial.h
+    ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/TutorialLevels.h
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/LookDownTutorial.h
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/tutorials/Tutorial.h
     ${CMAKE_SOURCE_DIR}/coreClasses/gameMenu/pages/StorePage.h
