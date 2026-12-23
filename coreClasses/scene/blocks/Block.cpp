@@ -29,6 +29,14 @@ bool Block::isExists() const {
     return true;
 }
 
+bool Block::isExitOnAnotherFace(const JBTypes::Dir &) const {
+    return false;
+}
+
+bool Block::isLockedExitFace(const JBTypes::Dir &) const {
+    return false;
+}
+
 const vecCstItem_sptr& Block::getItems() const {
     return _cstItems;
 }

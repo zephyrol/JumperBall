@@ -180,6 +180,10 @@ public:
 
     bool hasChangedAFace() const override;
 
+    bool isOnExitBlockWrongFace() const override;
+
+    bool isOnLockedExit() const override;
+
 private:
 
     const CstChronometer_sptr _creationChronometer;

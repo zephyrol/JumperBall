@@ -47,6 +47,16 @@ public:
 
     virtual bool isExists() const;
 
+    /**
+     * True if this block is an exit whose exit is on another face than the given one.
+     */
+    virtual bool isExitOnAnotherFace(const JBTypes::Dir &side) const;
+
+    /**
+     * True if this block is an exit, the given face is its exit face, and it is still locked.
+     */
+    virtual bool isLockedExitFace(const JBTypes::Dir &side) const;
+
     virtual JBTypes::Color getColor() const;
 
     const vecCstItem_sptr &getItems() const;

@@ -76,3 +76,11 @@ std::string ExitBlock::getDynamicGroupHash() const {
 Displayable::DynamicValues<JBTypes::vec3f> ExitBlock::getDynamicVec3fValues() const {
     return {{0.f, 0.f, 0.f}, {_scale}};
 }
+
+bool ExitBlock::isExitOnAnotherFace(const JBTypes::Dir &side) const {
+    return side != _exitDir;
+}
+
+bool ExitBlock::isLockedExitFace(const JBTypes::Dir &side) const {
+    return side == _exitDir && !_isUnlocked;
+}

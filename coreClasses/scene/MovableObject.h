@@ -16,6 +16,8 @@ public:
     virtual bool isGoingAhead() const = 0;
     virtual bool isJumping() const = 0;
     virtual bool hasChangedAFace() const = 0;
+    virtual bool isOnExitBlockWrongFace() const = 0;
+    virtual bool isOnLockedExit() const = 0;
     virtual unsigned int numberOfKeys() const = 0;
 };
 

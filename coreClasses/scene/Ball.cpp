@@ -982,6 +982,22 @@ bool Ball::hasChangedAFace() const {
     return _currentSide != JBTypes::Dir::Up;
 }
 
+bool Ball::isOnExitBlockWrongFace() const {
+    if (_blocksPositions == nullptr) {
+        return false;
+    }
+    const auto block = getBlock(_pos);
+    return block != nullptr && block->isExitOnAnotherFace(_currentSide);
+}
+
+bool Ball::isOnLockedExit() const {
+    if (_blocksPositions == nullptr) {
+        return false;
+    }
+    const auto block = getBlock(_pos);
+    return block != nullptr && block->isLockedExitFace(_currentSide);
+}
+
 unsigned int Ball::numberOfClocks() const {
     return _nbOfClocks;
 }

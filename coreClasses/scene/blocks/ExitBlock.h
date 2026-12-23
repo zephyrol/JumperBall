@@ -21,6 +21,10 @@ public:
 
     Effect detectionEvent() override;
 
+    bool isExitOnAnotherFace(const JBTypes::Dir &side) const override;
+
+    bool isLockedExitFace(const JBTypes::Dir &side) const override;
+
     JBTypes::Color getColor() const override;
 
     vecCstShape_sptr getExtraShapes() const override;
