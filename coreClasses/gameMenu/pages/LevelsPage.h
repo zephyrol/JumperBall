@@ -76,7 +76,11 @@ private:
 
 
     template<class T>
-    static std::shared_ptr<T> createLevelNode(const Node_sptr &parent, bool needsThreeDigits);
+    static std::shared_ptr<T> createLevelNode(const Node_sptr &parent, float nodeRatio);
+
+    static Label_sptr createLevelsBackgroundLabel(Node_sptr node);
+
+    static float computePageHeight(const vecNode_sptr &levels);
 
     static vecNode_sptr createLevelsNodes(const Node_sptr &commonNode);
 
@@ -92,13 +96,15 @@ private:
 
     static const int arrowLabelId;
     static constexpr float arrowTouchThreshold = 1.25f;
+
+    // Level labels use their level number as id: keep the background id above any level number.
+    // Must match levelsPageVs.vs.
+    static constexpr short backgroundLabelId = 30000;
 };
 
 template<class T>
-std::shared_ptr<T> LevelsPage::createLevelNode(const Node_sptr &parent, bool needsThreeDigits) {
-    constexpr auto twoDigitsNodeRatio = 1.f;
-    constexpr auto threeDigitsNodeRatio = 1.3f;
-    return std::make_shared<T>(parent, needsThreeDigits ? threeDigitsNodeRatio : twoDigitsNodeRatio);
+std::shared_ptr<T> LevelsPage::createLevelNode(const Node_sptr &parent, float nodeRatio) {
+    return std::make_shared<T>(parent, nodeRatio);
 }
 
 

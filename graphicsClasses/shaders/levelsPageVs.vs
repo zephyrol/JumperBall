@@ -16,7 +16,7 @@ uniform int selectedLabel[idCount];
 void main() {
     fs_vertexUVs = vs_vertexUVs;
 
-    if(vs_labelId == 1000) {
+    if(vs_labelId == 30000) {
         fs_isLetter = -1.0;
         fs_needsTransparentBackground = 1.0;
         fs_vertexColor = vs_vertexColor;
@@ -39,7 +39,7 @@ void main() {
 
     vec2 positionXY = vs_vertexPosition.xy;
     bool discarding = false;
-    if(vs_labelId > 0 && vs_labelId < 1000) {
+    if(vs_labelId > 0 && vs_labelId < 30000) {
         positionXY +=  vec2(0.0, positionY[vs_groupId]);
         if(positionXY.y > heightThreshold) {
             discarding = true;
