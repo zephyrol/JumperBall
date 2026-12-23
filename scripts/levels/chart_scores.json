@@ -202,5 +202,37 @@
  "wallchecker": [
   24,
   "Neuf blocs en grille verticale, tout en sauts sur paroi"
+ ],
+ "padtrap": [
+  10,
+  "Des tremplins à éviter en sautant par-dessus"
+ ],
+ "backstop": [
+  12,
+  "Un tremplin, deux destinations selon l'approche"
+ ],
+ "padplaza": [
+  16,
+  "Place à trois tremplins vers trois îles"
+ ],
+ "launchwall": [
+  10,
+  "Un tremplin sur un mur franchit une bande de piques"
+ ],
+ "trampoline": [
+  8,
+  "Deux voies en descente : sauter d'abord, tremplin ensuite"
+ ],
+ "lift": [
+  20,
+  "12 s : ascenseur à tremplins, horloge à la descente"
+ ],
+ "slingshot": [
+  15,
+  "Tremplins sous des dalles, chutes vers le haut"
+ ],
+ "overunder": [
+  11,
+  "Un tremplin franchit la barrière, retour par dessous"
  ]
 }
