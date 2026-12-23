@@ -1,0 +1,5 @@
+// Rebuild the chart's data from the resolved campaign and the score files, then the chart itself.
+const fs=require('fs');const base=JSON.parse(fs.readFileSync('base_difficulty.json','utf8'));const camp=JSON.parse(fs.readFileSync('campaign_resolved.json','utf8'));const sc=JSON.parse(fs.readFileSync('chart_scores.json','utf8'));const bm=JSON.parse(fs.readFileSync('chart_basemod_scores.json','utf8'));
+fs.writeFileSync('dash/base.json',JSON.stringify(base.map(x=>({niveau:x.level,type:'base',origine:'Base '+x.level,difficulte:x.score,note:x.note}))));
+fs.writeFileSync('dash/difficulte.json',JSON.stringify(camp.map(e=>{if(e.base){const b=base.find(q=>q.level===e.base);return {niveau:e.level,type:e.modified?'modifie':'base',origine:'Base '+e.base,difficulte:e.modified&&bm[e.base]!==undefined?bm[e.base]:b.score,note:e.modified?b.note+' (piques au bout du chemin)':b.note};}if(!sc[e.new])throw new Error('no score for '+e.new);return {niveau:e.level,type:'nouveau',origine:e.name,difficulte:sc[e.new][0],note:sc[e.new][1]};})));
+require('./chart.js');

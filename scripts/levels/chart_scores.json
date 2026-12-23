@@ -1,0 +1,206 @@
+{
+ "pipeline": [
+  40,
+  "Tuyau coudé sur 3 axes, piques, feu, glace"
+ ],
+ "sixarms": [
+  50,
+  "Six bras sur 3 axes, un danger par bras"
+ ],
+ "downhill": [
+  55,
+  "Course de 10 s en descente, glace, feu, friable"
+ ],
+ "snail": [
+  2,
+  "Spirale à garde-fous, en marchant seulement"
+ ],
+ "tworoutes": [
+  4,
+  "Anneau à garde-fous, deux sens possibles"
+ ],
+ "crossroads": [
+  7,
+  "Carrefour, course de 25 s"
+ ],
+ "firststep": [
+  7,
+  "Une seule montée, puis un saut vers l'île de la clé"
+ ],
+ "twocolumns": [
+  11,
+  "Deux colonnes écartées à gravir"
+ ],
+ "underslab": [
+  13,
+  "Clé cachée sous une dalle"
+ ],
+ "zigzag": [
+  1,
+  "Marche et virages, garde-fous, sans clé"
+ ],
+ "outandback": [
+  2,
+  "Aller-retour en U, sortie derrière le départ"
+ ],
+ "plaza": [
+  3,
+  "Place 4x4, piques à contourner, trois clés"
+ ],
+ "slalom": [
+  3,
+  "Couloir large, piques en alternance"
+ ],
+ "comb": [
+  3,
+  "Peigne : quatre branches à visiter"
+ ],
+ "stones": [
+  6,
+  "Pierres isolées en zigzag, tout en sauts"
+ ],
+ "hurdles": [
+  6,
+  "Ligne droite, trois haies à espacement inégal"
+ ],
+ "figureeight": [
+  5,
+  "Deux anneaux, croisement à sauter"
+ ],
+ "checkerboard": [
+  7,
+  "Neuf pierres en grille, tout en sauts"
+ ],
+ "catwalk": [
+  6,
+  "Passerelle sinueuse, course de 15 s"
+ ],
+ "staircase": [
+  8,
+  "Deux montées dans deux directions"
+ ],
+ "noticeboard": [
+  12,
+  "Mur large : se diriger sur une paroi"
+ ],
+ "pillarroom": [
+  14,
+  "Pilier à gravir par ses quatre faces"
+ ],
+ "overthewall": [
+  9,
+  "Monter, franchir, redescendre derrière"
+ ],
+ "underbridge": [
+  12,
+  "Clé cachée sous un pont"
+ ],
+ "cshape": [
+  11,
+  "Sol, mur, plafond : finir la tête en bas"
+ ],
+ "pillarband": [
+  14,
+  "Ceinture d'objets autour d'un pilier"
+ ],
+ "twofloors": [
+  18,
+  "Deux étages reliés par un pilier"
+ ],
+ "firstjump": [
+  3,
+  "Quatre sauts simples par-dessus des trous d'un bloc, sans piques dessus"
+ ],
+ "islands": [
+  5,
+  "Boucle de huit îles d'un à trois blocs, un trou entre chacune (score à confirmer)"
+ ],
+ "fourclimbs": [
+  9,
+  "Quatre montées, un virage avant chacune"
+ ],
+ "stepdown": [
+  8,
+  "Première descente le long d'un mur"
+ ],
+ "terraces": [
+  11,
+  "Trois descentes en tournant, le vide au-delà des bords"
+ ],
+ "ridges": [
+  12,
+  "Montées et descentes alternées sur trois murs"
+ ],
+ "sidestep": [
+  11,
+  "Premier pas de côté sur un mur"
+ ],
+ "corner": [
+  13,
+  "Contourner un pilier par ses faces latérales"
+ ],
+ "drop": [
+  13,
+  "Trois dalles en ligne, de plus en plus basses"
+ ],
+ "skyislands": [
+  20,
+  "Deux îles sous une passerelle, atteintes en sautant"
+ ],
+ "spiraldrop": [
+  17,
+  "Quatre dalles en spirale descendante, sans retour"
+ ],
+ "fallingup": [
+  19,
+  "Sauter sous une dalle pour tomber vers le haut"
+ ],
+ "wallhop": [
+  13,
+  "Sauter sur un mur par-dessus une bande de piques"
+ ],
+ "wallgap": [
+  15,
+  "Sauter de côté d'un panneau de mur à l'autre"
+ ],
+ "ceiling": [
+  13,
+  "Sauter un trou sous une barre"
+ ],
+ "rungs": [
+  18,
+  "Deux chutes vers le haut enchaînées, sortie en dessous"
+ ],
+ "fence": [
+  15,
+  "Passer sous le sol pour franchir une barrière de piques"
+ ],
+ "sprint": [
+  13,
+  "Sprint de 14 s sans horloge"
+ ],
+ "dice": [
+  16,
+  "Cube creux, clés sur trois faces, sortie dessous"
+ ],
+ "coinrush": [
+  2,
+  "Sortie libre ; le défi des sept pièces est facultatif"
+ ],
+ "clocktower": [
+  17,
+  "8 s : l'horloge à mi-hauteur d'une colonne, puis aller-retour"
+ ],
+ "dash": [
+  20,
+  "Trois barres à descendre en 25 s, en sautant ou par le pilier"
+ ],
+ "doubleband": [
+  16,
+  "Mur à deux bandes de piques : sauter ou contourner"
+ ],
+ "wallchecker": [
+  24,
+  "Neuf blocs en grille verticale, tout en sauts sur paroi"
+ ]
+}

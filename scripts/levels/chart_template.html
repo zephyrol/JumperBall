@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Globe — courbe de difficulté</title>
+<style>
+:root { color-scheme: light dark; --bg:#f9f9f9; --panel:#ffffff; --fg:#191919; --muted:#666666; --grid:#e7e7e7; --axis:#c2c2c2; --base:#ec4647; --new:#257de0; --mod:#f2a600; --link:#b9b9b9; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0b0b0b; --panel:#191919; --fg:#efefef; --muted:#9c9c9c; --grid:#303030; --axis:#474747; --base:#eb6263; --new:#338ced; --mod:#f2a600; --link:#5a5a5a; } }
+body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 48px; display:grid; gap:20px; }
+h1 { font-size:24px; font-weight:600; margin:0; }
+h2 { font-size:17px; font-weight:600; margin:0; }
+p { margin:0; line-height:1.5; }
+.lead { max-width:75ch; }
+.card { background:var(--panel); border:1px solid var(--grid); border-radius:10px; padding:18px; display:grid; gap:12px; min-width:0; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 20px; font-size:13px; color:var(--muted); list-style:none; margin:0; padding:0; }
+.legend li { display:flex; align-items:center; gap:6px; }
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+.ln { width:18px; border-top:2px solid var(--fg); display:inline-block; }
+.dash { width:18px; border-top:1px dashed var(--muted); display:inline-block; }
+.chart { position:relative; min-height:300px; }
+.chart svg { display:block; width:100%; height:auto; }
+.tick { fill:var(--muted); font-size:11px; font-variant-numeric:tabular-nums; }
+.lab { fill:var(--fg); font-size:12px; }
+.tip { position:absolute; pointer-events:none; background:var(--panel); border:1px solid var(--axis); border-radius:8px; padding:8px 10px; font-size:13px; max-width:260px; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+.tip b { display:block; font-weight:600; } .tip span { display:block; color:var(--muted); }
+.note { font-size:13px; color:var(--muted); max-width:85ch; }
+details summary { cursor:pointer; }
+.scroll { overflow:auto; max-height:420px; margin-top:10px; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th,td { text-align:left; padding:4px 12px 4px 0; border-bottom:1px solid var(--grid); vertical-align:top; }
+th { color:var(--muted); font-weight:600; position:sticky; top:0; background:var(--panel); }
+.num { text-align:right; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gravity Globe — courbe de difficulté</h1>
+  <p class="lead" id="lead"></p>
+  <section class="card">
+    <h2>Les 120 niveaux de la base</h2>
+    <ul class="legend"><li><span class="dot" style="background:var(--base)"></span>Niveaux de la base</li><li><span class="ln"></span>Moyenne glissante sur 9 niveaux</li><li><span class="dash"></span>100 = niveau 120</li></ul>
+    <div class="chart" id="chart-base"></div>
+  </section>
+  <section class="card">
+    <h2>Campagne actuelle, à partir du niveau 121</h2>
+    <ul class="legend"><li><span class="dot" style="background:var(--base)"></span>Niveaux de la base (copies)</li><li><span class="dot" style="background:var(--mod)"></span>Niveaux de la base modifiés</li><li><span class="dot" style="background:var(--new)"></span>Nouveaux niveaux</li><li><span class="ln"></span>Moyenne glissante sur 9 niveaux</li><li><span class="dash"></span>100 = niveau 120 d'origine</li></ul>
+    <div class="chart" id="chart-campaign"></div>
+  </section>
+  <p class="note">Scores estimés par un agent évaluateur à partir des cartes et des règles du jeu, sans y jouer : ce sont des estimations, pas des mesures. L'orientation en 3D pèse le plus lourd dans le score. L'échelle n'est pas plafonnée : un niveau plus dur que le 120 dépasserait 100. Généré le __DATE__.</p>
+  <section class="card">
+    <details><summary>Tous les niveaux de la campagne et leur score</summary><div class="scroll"><table><thead><tr><th class="num">Niveau</th><th>Type</th><th>Origine</th><th class="num">Difficulté</th><th>Ce qui fait la difficulté</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+  </section>
+</main>
+<script>
+const BASE = __BASE__;
+const CAMPAIGN = __CAMPAIGN__;
+const NS = 'http://www.w3.org/2000/svg';
+function el(name, attrs, parent, text) { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function draw(box, rows) {
+  box.replaceChildren();
+  const W = Math.max(320, box.clientWidth), H = Math.round(Math.max(300, Math.min(460, W * 0.48))), narrow = W < 560;
+  const m = { t: 28, r: 16, b: 42, l: 42 };
+  const n0 = rows[0].n, n1 = rows[rows.length - 1].n, top = Math.max(100, ...rows.map(r => r.d)) * 1.08;
+  const x = n => m.l + (n - (n0 - 1)) / (n1 - n0 + 2) * (W - m.l - m.r), y = d => H - m.b - d / top * (H - m.t - m.b);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Difficulté estimée de chaque niveau, du niveau ${n0} au niveau ${n1}.` }, box);
+  for (let v = 0; v <= top; v += 20) { el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? 'var(--axis)' : 'var(--grid)' }, svg); el('text', { class: 'tick', x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, svg, v); }
+  const step = narrow ? 30 : (n1 - n0 > 150 ? 20 : 10);
+  for (let n = Math.ceil(n0 / step) * step; n <= n1; n += step) el('text', { class: 'tick', x: x(n), y: H - m.b + 17, 'text-anchor': 'middle' }, svg, n);
+  if (n0 % step) el('text', { class: 'tick', x: x(n0), y: H - m.b + 17, 'text-anchor': 'middle' }, svg, n0);
+  el('text', { class: 'tick', x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, svg, 'Numéro du niveau');
+  el('text', { class: 'tick', x: 6, y: 14 }, svg, 'Difficulté');
+  el('line', { x1: m.l, x2: W - m.r, y1: y(100), y2: y(100), stroke: 'var(--muted)', 'stroke-dasharray': '4 4' }, svg);
+  el('path', { d: rows.map((r, i) => (i ? 'L' : 'M') + x(r.n).toFixed(1) + ' ' + y(r.d).toFixed(1)).join(''), fill: 'none', stroke: 'var(--link)', 'stroke-width': 1 }, svg);
+  const trend = rows.map((r, i) => { const s = rows.slice(Math.max(0, i - 4), i + 5); return { n: r.n, v: s.reduce((a, q) => a + q.d, 0) / s.length }; });
+  el('path', { d: trend.map((r, i) => (i ? 'L' : 'M') + x(r.n).toFixed(1) + ' ' + y(r.v).toFixed(1)).join(''), fill: 'none', stroke: 'var(--fg)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+  for (const r of rows) if (r.type !== 'nouveau') el('circle', { cx: x(r.n), cy: y(r.d), r: narrow ? 2.5 : 3.5, fill: r.type === 'modifie' ? 'var(--mod)' : 'var(--base)', stroke: 'var(--panel)', 'stroke-width': 1 }, svg);
+  let lastX = -1e9, up = true;
+  for (const r of rows) if (r.type === 'nouveau') {
+    el('circle', { cx: x(r.n), cy: y(r.d), r: narrow ? 2.5 : 3.5, fill: 'var(--new)', stroke: 'var(--panel)', 'stroke-width': 1 }, svg);
+  }
+  const cross = el('line', { y1: m.t, y2: y(0), stroke: 'var(--axis)', visibility: 'hidden' }, svg), ring = el('circle', { r: 6, fill: 'none', stroke: 'var(--fg)', 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; box.appendChild(tip);
+  const show = ev => {
+    const b = svg.getBoundingClientRect(), k = b.width / W, px = (ev.clientX - b.left) / k;
+    let best = rows[0]; for (const r of rows) if (Math.abs(x(r.n) - px) < Math.abs(x(best.n) - px)) best = r;
+    cross.setAttribute('x1', x(best.n)); cross.setAttribute('x2', x(best.n)); cross.setAttribute('visibility', 'visible');
+    ring.setAttribute('cx', x(best.n)); ring.setAttribute('cy', y(best.d)); ring.setAttribute('visibility', 'visible');
+    tip.replaceChildren(); const t = document.createElement('b'); t.textContent = `Niveau ${best.n} · difficulté ${best.d}`; const s = document.createElement('span'); s.textContent = (best.type === 'nouveau' ? 'Nouveau : ' : best.type === 'modifie' ? 'Modifié : ' : '') + best.o; const q = document.createElement('span'); q.textContent = best.note; tip.append(t, s, q); tip.hidden = false;
+    let left = x(best.n) * k + 14; if (left + tip.offsetWidth > box.clientWidth) left = x(best.n) * k - tip.offsetWidth - 14;
+    tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, y(best.d) * k - 12) + 'px';
+  };
+  const hide = () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); ring.setAttribute('visibility', 'hidden'); };
+  svg.addEventListener('pointermove', show); svg.addEventListener('pointerdown', show); svg.addEventListener('pointerleave', hide);
+}
+function all() { draw(document.getElementById('chart-base'), BASE); draw(document.getElementById('chart-campaign'), CAMPAIGN); }
+const mean = a => Math.round(a.reduce((s, r) => s + r.d, 0) / a.length);
+let jump = { v: -1 }, drop = { v: 1 };
+for (let i = 1; i < BASE.length; i++) { const dv = BASE[i].d - BASE[i - 1].d; if (dv > jump.v) jump = { v: dv, a: BASE[i - 1].n, b: BASE[i].n }; if (dv < drop.v) drop = { v: dv, a: BASE[i - 1].n, b: BASE[i].n }; }
+document.getElementById('lead').textContent = `Dans la base, la difficulté moyenne passe de ${mean(BASE.slice(0, 10))} sur les dix premiers niveaux à ${mean(BASE.slice(-10))} sur les dix derniers, mais en dents de scie : la plus haute marche est de +${jump.v} points entre les niveaux ${jump.a} et ${jump.b}, et la plus forte chute de ${-drop.v} points entre ${drop.a} et ${drop.b}. La campagne actuelle reprend ces ${BASE.length} niveaux à partir du 121 et y intercale ${CAMPAIGN.filter(r => r.type === 'nouveau').length} nouveaux niveaux.`;
+const tb = document.getElementById('rows');
+for (const r of CAMPAIGN) { const tr = document.createElement('tr'); [[r.n, 'num'], [r.type === 'nouveau' ? 'Nouveau' : r.type === 'modifie' ? 'Base modifiée' : 'Base', ''], [r.o, ''], [r.d, 'num'], [r.note, '']].forEach(c => { const td = document.createElement('td'); td.textContent = c[0]; if (c[1]) td.className = c[1]; tr.appendChild(td); }); tb.appendChild(tr); }
+all(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(all, 120); });
+</script>
+</body>
+</html>
