@@ -41,7 +41,7 @@ ${tuts.sort((a,b)=>a[0]-b[0]).map(([n,k])=>`    {${n}, TutorialKind::${k}}`).joi
 static constexpr size_t exitFaceHintFirstLevel = ${first};
 static constexpr size_t exitFaceHintLastLevel = ${Math.min(total,first+exitHintCount-1)};
 // Levels of that range where the exit hints are switched off (a race where the locked exit lies on the way).
-static const std::set<size_t> exitFaceHintExcludedLevels{${list.filter(e=>e.noExitHint).map(e=>e.level).join(', ')}};
+static const std::set<size_t> exitFaceHintExcludedLevels{${list.filter(e=>e.noExitHint).map(e=>e.level).join(', ')}};\n// Later levels where the exit hints are switched on again (a hidden key: the player must be told one is missing).\nstatic const std::set<size_t> exitFaceHintExtraLevels{${list.filter(e=>e.exitHint).map(e=>e.level).join(', ')}};
 
 #endif  // TUTORIALLEVELS_H
 `);

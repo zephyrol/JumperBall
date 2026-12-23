@@ -234,5 +234,37 @@
  "overunder": [
   11,
   "Un tremplin franchit la barrière, retour par dessous"
+ ],
+ "minefield": [
+  6,
+  "Sol 5×5 semé de piques : tout est visible"
+ ],
+ "cascade": [
+  22,
+  "Descentes à sens unique : l'ordre compte"
+ ],
+ "padmaze": [
+  30,
+  "Sol à tremplins où la bonne direction est derrière soi"
+ ],
+ "corkscrew": [
+  20,
+  "Poutre à quatre faces piquées, en vrille"
+ ],
+ "doorwall": [
+  21,
+  "Mur à piques et tremplins, clé sur la face arrière"
+ ],
+ "flipside": [
+  20,
+  "Plateau à deux faces, piques et tremplins, sortie verrouillée au départ"
+ ],
+ "twodecks": [
+  27,
+  "Deux grandes plateformes ; le tremplin de l'est sert deux fois, dans deux sens (score à confirmer)"
+ ],
+ "needle": [
+  48,
+  "Chaîne d'engagements sans retour jusqu'à la sortie enfermée ; l'auteur l'a trouvé très dur"
  ]
 }
