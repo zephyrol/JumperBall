@@ -1,0 +1,24 @@
+6 6 3
+1 4 1
+60
+
+. . . . . .
+. . . . . .
+. . . . . .
+. . . . . .
+. . . . . .
+. . . . . .
+
+. . . . . .
+. X X X X . SI KU NW S N S N E U
+. X X X X . S W S U S U SI IU E
+. X X X X . S W S U NI KU S E
+. X X X X . S SW SI IU S S S SI KU SE
+. . . . . .
+
+. . . . . .
+. . . . . .
+. . . . . .
+. . . . . .
+. . . . . .
+. . . . . .

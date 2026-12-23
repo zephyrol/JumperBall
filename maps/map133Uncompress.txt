@@ -1,0 +1,27 @@
+10 7 3
+8 5 1
+50
+
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+
+. . . . . . . . . .
+. X X . X X . X X . E U S UDN SI IU NW SI CU N S NW SI KU NE
+. X X . X X . X X . S DW S UD S W S UD S UDW SI IU E
+. . . . . . . . . .
+. X X . X X . X X . S NW S UN SI IU NW S UDN S UDNW S NE
+. X X . X X . X X . SI IU SW S S S SW S UDS S UDSW S SE
+. . . . . . . . . .
+
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .

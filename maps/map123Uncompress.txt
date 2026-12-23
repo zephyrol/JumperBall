@@ -1,0 +1,33 @@
+9 9 3
+7 7 1
+60
+
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+
+. . . . . . . . .
+. X X X X X X X . SI IU NW S NS S NS SI IU NS S NS S NS S NE
+. X . . . . . X . S EW S EW
+. X . X X X . X . S EW S NW S NS S NE S EW
+. X . X . X . X . SI KU EW S EW SI KU EW S EW
+. X . X . X . X . S EW E U S EW SI IU EW
+. X . . . X . X . S EW S EW S EW
+. X X X X X . X . SI IU SW SI IU NS S NS S NS S SE S SEW
+. . . . . . . . .
+
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
