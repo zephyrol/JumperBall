@@ -12,27 +12,18 @@
 . . . . .
 
 . . . . .
-. . . . .
-. . . . .
-. X X X . S NW S N S NE
-. X X X . S W N S E
-. X X X . S W N S E
-. X X X . S SW S S S SE
-. . . . .
-
-. . . . .
-. . . . .
-. . . . .
-. X X X . SI KS NW S N SI IS NE
-. . . . .
-. . . . .
-. . . . .
+. . X . . E U
+. . X . . S EW
+. . X . . N
+. . X . . S EW
+. . X . . SI IU EW
+. . X . . S SEW
 . . . . .
 
 . . . . .
 . . . . .
 . . . . .
-. X X X . S NW S N SI KS NE
+. . X . . NI IW
 . . . . .
 . . . . .
 . . . . .
@@ -41,7 +32,16 @@
 . . . . .
 . . . . .
 . . . . .
-. X X X . SI IS NW EI KS U S NE
+. . X . . SI CE S
+. . . . .
+. . . . .
+. . . . .
+. . . . .
+
+. . . . .
+. . . . .
+. . . . .
+. . X . . SI KN S
 . . . . .
 . . . . .
 . . . . .

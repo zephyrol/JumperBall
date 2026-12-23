@@ -1,6 +1,6 @@
-7 7 6
-1 5 4
-80
+7 7 5
+3 5 2
+150
 
 . . . . . . .
 . . . . . . .
@@ -10,16 +10,6 @@
 . . . . . . .
 . . . . . . .
 
-
-. . . . . . . 
-. X . . . . . N 
-. X . . . . . NI ID
-. X . . . X . NI KU N
-. . . . . X . NI ID
-. . . . . X . E U
-. . . . . . . 
-
-
 . . . . . . .
 . . . . . . .
 . . . . . . .
@@ -28,24 +18,21 @@
 . . . . . . .
 . . . . . . .
 
-
 . . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
-
-
-. . . . . . .
-. X X X X X . NI KU B BI CU B NI KU
-. X . . . X . B B
-. X . . . X . BI IU B
-. X . . . X . B BI IU
-. X . . . X . N NI IW
+. X X X X X . S UDNW N S DN S UN SI KU DNE
+. X X X X X . SI KD W J UD S D N N
+. X X X X X . S DW N NI CD S D S E
+. X X X X X . S UW J UD N J UD SI KD UE
+. X X X X X . S DSW E U S S N S SE
 . . . . . . .
 
+. . . . . . .
+. . . . . . .
+. . . . . . .
+. . . . . . .
+. . . . . . .
+. . . . . . .
+. . . . . . .
 
 . . . . . . .
 . . . . . . .

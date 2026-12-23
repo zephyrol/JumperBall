@@ -1,60 +1,40 @@
-7 7 7
-3 3 1
-90
+11 11 3
+9 9 1
+160
 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
 
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
+. . . . . . . . . . . 
+. X X . . . . . X X . NI IU N NI KU NI ID
+. X . . . . . . . X . NI KD NI IU
+. . . . . X . . . . .     II CW
+. . . . . X . . . . .     I 
+. . . X X X X X . . . II CS I II CN I I 
+. . . . . X . . . . .     I 
+. . . . . X . . . . .     II CE
+. X . . . . . . . X . N E U
+. X X . . . . . X X . NI KD N NI IU NI IS
+. . . . . . . . . . . 
+                   
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
+. . . . . . . . . . . 
 
-. . . . . . .
-. X X X X X . N N N N N
-. X X X X X . N     I I     NI IU     NI IU
-. X X X X X . N     FI IU   NI IU     II IU   N
-. X X X X X . N     I    N     I   N 
-. X X X X X . N N N N N
-. . . . . . .
-
-. . . . . . .
-. X X X X X . N     F   I  I   N
-. X . . . X . II IE FI IW
-. X . . . X . I II KW
-. X . . . X . F F
-. X X X X X . N I F F N
-. . . . . . .
-
-. . . . . . .
-. X X X X X . N  F S S I N 
-. X . . . X . I F
-. X . . . X . S E S W
-. X . . . X . F S W
-. X X X X X . N I S N F N
-. . . . . . .
-
-. . . . . . .
-. X X X X X . N I I I N
-. X . . . X . II KE F
-. X . . . X . FI IE I
-. X . . . X . I F
-. X X X X X . N    N     F   S N   N
-. . . . . . .
-
-. . . . . . .
-. X X X X X . N N N N N 
-. X X X X X . N F NI KD F N
-. X X X X X . NI CE     S D     E D     FI CD    N
-. X X X X X . N NI CD F I N 
-. X X X X X . N N N N N
-. . . . . . .
-
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .
-. . . . . . .

@@ -1,6 +1,6 @@
-9 7 6
-4 5 1
-45
+9 10 3
+7 8 1
+15
 
 . . . . . . . . .
 . . . . . . . . .
@@ -9,39 +9,24 @@
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
-
-. . . . . . . . .
-. . . . . . . . .
-. . . . . . . . .
-. X X X X X X X . S NW S N S N SI IU N S N S N S NE
-. X X X X X X X . S W N N E U N N S E
-. X X X X X X X . SI KU SW S S S S S S S S S S SI IU SE
-. . . . . . . . .
-
-. . . . . . . . .
-. . . . . . . . .
-. . . . . . . . .
-. . X . . . X . . S NSW S NSE
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
 
 . . . . . . . . .
-. . . . . . . . .
-. . . . . . . . .
-. X X . . . X . . SI CU NSW S NS SI IW NSE
-. . . . . . . . .
-. . . . . . . . .
-. . . . . . . . .
-
-. . . . . . . . .
-. . . . . . . . .
-. . . . . . . . .
-. . . . . . X X . S NS SI KU NSE
-. . . . . . . . .
-. . . . . . . . .
+. X . . X . . . . SI CU NEW SI CU NEW
+. X X X X . . . . S W S NS S NS S E
+. X . . X . . . . S EW S EW
+. X . . X . . . . SI KU EW SI IU EW
+. X . . X . X X . S EW S SEW S NSW SI IU NE
+. X . . . . . X . E U S EW
+. . . . . . . X . S EW
+. . . . . . . X . S SEW
 . . . . . . . . .
 
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .

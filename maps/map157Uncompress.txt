@@ -9,26 +9,26 @@
 . . . . .
 
 . . . . .
-. . . . .
-. . X . . N
-. . X . . NI KS
-. . . . .
-
-. . . . .
-. . . . .
-. . X . . NI IS
-. . . . .
+. X X X . SI KU NW S N E U
+. X X X . S W N S E
+. X X X . SI IU SW S S S SE
 . . . . .
 
 . . . . .
 . . . . .
-. . X . . NI KENIW
+. . X . . NI IWS
 . . . . .
 . . . . .
 
 . . . . .
 . . . . .
-. . X . . E U
+. . X . . NI KNIE
+. . . . .
+. . . . .
+
+. . . . .
+. . . . .
+. . X . . NI KU
 . . . . .
 . . . . .
 
