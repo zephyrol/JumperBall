@@ -1,35 +1,39 @@
-6 7 4
-2 4 1
-70
+10 11 3
+1 9 1
+180
 
-. . . . . .
-. X X . . . NI ID I
-. . . . . .
-. . . . X . NI IU
-. . . . . .
-. . . . . .
-. . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
 
-. . . . . .
-. . . . . .
-. . . . . .
-. . X . . . II KN
-. . X . . . NI ID
-. . . . X . NI CW
-. . . . . .
+. . . . . . . . . .
+. X X X X X X X X . S NW S UN J U S UN S N S UN J U S UNE
+. X X X X X X X X . S W S U N J U NI KU S U N S UE
+. X X X X X X X X . S UW E U S U S U J U N S U S UE
+. X X X X X X X X . J U S U J U N N S U J U J U
+. X X X X X X X X . SI IU W S U N S U S U N S U S UE
+. X X X X X X X X . S UW NI CU J U N NI KU S U J U S UE
+. X X X X X X X X . S W S U S U S U J U S U J U S E
+. X X X X X X X X . S W S U NI IU J U J U J U N SI KU E
+. X X X X X X X X . S SW S US J U S S S US S S S S S USE
+. . . . . . . . . .
 
-. . . . . .
-. . . X . . E N
-. . X . . . II IU
-. . . . . .
-. . . . . .
-. . . . X . I
-. . . . . .
-
-. . . . . .
-. . . . . .
-. . . . . .
-. . . . . .
-. . . . . .
-. . . . . .
-. . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .
+. . . . . . . . . .

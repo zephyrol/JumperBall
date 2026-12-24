@@ -1,30 +1,55 @@
-8 8 3
-4 6 1
-150
+9 7 6
+7 5 1
+100
 
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
 
-. . . . . . . .
-. X X X X X X . SI CD WN S ND S ND S N S N SI CU EN
-. X X X X X X . S W JI KD D B S U BI IU SI ID E
-. X X X X X X . S WD S D F F F S EU
-. X X X X X X . SI KD W NI ID F S D F S EUD
-. X X X X X X . SI KD W JI KD D SI IU D E U J U S E
-. X X X X X X . S WSD S S S S S S S S SI IU ES
-. . . . . . . .
+. . . . . . . . .
+. X . X X X . X . NI ID NI IU F F NI CD
+. X . . . X . . . F NI KU
+. X X X . X . X . F NI IUD F NI CD F
+. X . . . X . . . FI ID F
+. X X X . X . X . NI KU F F N N
+. . . . . . . . .
 
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
-. . . . . . . .
+. . . . . . . . .
+. X . . . . . X . NI ISEW F
+. . . . . . . . .
+. . . . . . . . .
+. . . . . X . . . FI CS
+. . . . . . . . .
+. . . . . . . . .
+
+
+. . . . . . . . .
+. X . . . . . X . F NI ID
+. . . . . . . . .
+. . . . . . . . .
+. . . . . X . . . NI CD
+. . . . . . . . .
+. . . . . . . . .
+
+
+. . . . . . . . .
+. X X X X X X X . NI CU F NI IU F NI KU F NI IN
+. . . . . X . . .         F
+. . . . . X . . .         F
+. . . . . X . . .         E W
+. . . . . . . . .
+. . . . . . . . .
+
+
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+. . . . . . . . .
+
