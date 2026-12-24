@@ -489,6 +489,22 @@ Tutorial_uptr Menu::createTutorial(size_t level,
                 isUsingEnglish,
                 HintTutorial::Dismiss::AfterDelay
             ));
+        case TutorialKind::FireHeat:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Fire heats the ball.", "Too hot, it bursts!"},
+                {"Le feu chauffe la balle.", "Trop chaude, elle explose !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::FireCool:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Off the fire, the ball", "slowly cools down."},
+                {"Hors du feu, la balle", "refroidit doucement."},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
         case TutorialKind::ComeDown:
             return std::unique_ptr<Tutorial>(new HintTutorial(
                 movableObject,
