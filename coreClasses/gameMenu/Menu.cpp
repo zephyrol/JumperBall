@@ -457,6 +457,38 @@ Tutorial_uptr Menu::createTutorial(size_t level,
                 isUsingEnglish,
                 HintTutorial::Dismiss::OnJump
             ));
+        case TutorialKind::BrittleBridge:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"The bridge falls behind", "you. Another way back!"},
+                {"Le pont tombe quand vous", "passez. Un autre retour !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::BrittleSkip:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Jump out on every other", "block. Keep the rest!"},
+                {"Sautez un bloc sur deux.", "Gardez les autres !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::BrittleLift:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Under a brittle block,", "wait: you will fall up!"},
+                {"Sous un bloc friable,", "attendez : vous montez !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
+        case TutorialKind::BrittleRide:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Stay on a brittle block:", "it takes you down!"},
+                {"Restez sur un bloc friable :", "il vous fait descendre !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::AfterDelay
+            ));
         case TutorialKind::ComeDown:
             return std::unique_ptr<Tutorial>(new HintTutorial(
                 movableObject,
