@@ -60,8 +60,9 @@ function makeSim(W){
     const same=K(np)===K(p);const n=10;
     for(let i=1;i<=n;i++){ctx.t+=0.25/n;const f=i/n;let c=add(c0,segs[0][0],segs[0][1]*Math.min(1,f*2));c=add(c,segs[1][0],segs[1][1]*Math.max(0,f*2-1));if(!sample(ctx,c,false))return;}
     cool(ctx,0.25);
-    if(same){if(st.bt>=0)st.bt-=25;st.ice=false;}else leave(ctx);
-    st.p=np;st.s=ns;st.l=nl;arrive(ctx);}
+    // rolling round a brittle block does not renew its 0.6 s: once they are over the ball falls from the face it is on
+    let over=false;if(same){if(st.bt>=0){st.bt-=25;if(st.bt<=0){st.bt=0;over=true;}}st.ice=false;}else leave(ctx);
+    st.p=np;st.s=ns;st.l=nl;if(over){fall(ctx);return;}arrive(ctx);}
   function jump(ctx,long){const st=ctx.st,{p,s,l}=st;const D=long?3:2,v0y=long?4.2:3.2,T=2*v0y/G;
     const up=add(p,V[s]);const n=ex(ctx,add(up,V[l])),bh=ex(ctx,add(up,V[l],-1));if(n&&bh)return false;
     let shock=null;if(n)shock=0.3;else if(ex(ctx,add(up,V[l],2)))shock=1.3;else if(long&&ex(ctx,add(up,V[l],3)))shock=2.3;
@@ -100,6 +101,8 @@ function makeSim(W){
       if(b.typ==='G'&&!env.timed){fall(ctx);return ctx;}
       if(st.burn>0&&!onFire&&!st.ice){const d=st.burn*3/100;if(!rest(ctx,d))return ctx;st.burn=0;return ctx;}
       return null;}
+    if(act==='P'){ // pause 0.1 s on a brittle block, to cool down before it falls (opt in with actions:'FLRJWP')
+      if(st.bt<0||!(st.burn>0))return null;if(!rest(ctx,0.1))return ctx;cool(ctx,0.1);st.bt-=10;if(st.bt<=0){st.bt=0;fall(ctx);}return ctx;}
     const react=env.react||0;
     if(st.bt>=0){st.bt-=react*100;if(st.bt<=0)return null;}
     if(onFire&&st.burnOn){st.burn+=react*100/3;if(st.burn>100)return null;}
@@ -109,15 +112,15 @@ function makeSim(W){
     if(act==='J'){if(!jump(ctx,false))return null;return ctx;}
     if(act==='L'||act==='R'){st.l=act==='L'?crossIdx(st.s,st.l):crossIdx(st.l,st.s);if(!rest(ctx,0.3))return ctx;
       if(onFire&&st.burnOn){st.burn+=10;if(st.burn>100){ctx.dead='burn';return ctx;}}else cool(ctx,0.3);
-      if(st.bt>=0){st.bt-=30;if(st.bt<=0){fall(ctx);}}return ctx;}
+      if(st.bt>=0){st.bt-=30;if(st.bt<=0){st.bt=0;/* still brittle: gone when left */fall(ctx);}}return ctx;}
     return null;}
   return {step,exists,hazard,allKeys};}
 const skey=st=>K(st.p)+'|'+st.s+st.l+'|'+st.keys+'|'+st.gone+'|'+st.sw+'|'+(st.ice?1:0)+'|'+(st.clk||0);
-const fullkey=st=>skey(st)+'|'+Math.round(st.burn/5)+'|'+(st.bt<0?-1:Math.round(st.bt/5));
+const fullkey=st=>skey(st)+'|'+Math.round(st.burn)+'|'+(st.bt<0?-1:Math.round(st.bt));
 class Heap{constructor(){this.a=[];}push(x){const a=this.a;a.push(x);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(a[p].t<=a[i].t)break;[a[p],a[i]]=[a[i],a[p]];i=p;}}
   pop(){const a=this.a,r=a[0],l=a.pop();if(a.length){a[0]=l;let i=0;for(;;){let c=2*i+1;if(c>=a.length)break;if(c+1<a.length&&a[c+1].t<a[c].t)c++;if(a[i].t<=a[c].t)break;[a[i],a[c]]=[a[c],a[i]];i=c;}}return r;}
   get size(){return this.a.length;}}
-function fixBurnOn(st,W){const b=W.blocks.get(K(st.p));st.burnOn=!!st.onFire&&b.typ==='F';delete st.onFire;}
+function fixBurnOn(st,W){const b=W.blocks.get(K(st.p));if(st.onFire)st.burnOn=true;else if(b.typ!=='F')st.burnOn=false;delete st.onFire;/* turning on fire keeps heating */}
 function solve(W,opt={}){const sim=makeSim(W);const cap=opt.cap||400000;
   const gp=W.ghostPeriods;const combos=[];const ng=Math.min(gp.length,4);for(let c=0;c<(1<<ng);c++)combos.push(c);
   const bits=x=>{let n=0;for(;x;x>>=1)n+=x&1;return n;};const budget=st=>W.time+30*bits(st.clk||0);
@@ -136,6 +139,8 @@ function solve(W,opt={}){const sim=makeSim(W);const cap=opt.cap||400000;
     if(win&&opt.stopAtWin&&heap.size&&heap.a[0].t>win.t)break;}
   const res={states:n,capped:n>cap,got,deaths};
   if(opt.graph&&n<=cap){const ok=new Set(winners);const q=[...winners];while(q.length){const k=q.pop();for(const p of preds.get(k)||[])if(!ok.has(p)){ok.add(p);q.push(p);}}
+    // faces the ball can stand on in a state from which the level can still be finished: safe places for an item
+    res.okFaces=new Map();for(const [k,node] of seen)if(ok.has(k)){const f=K(node.st.p)+'|'+node.st.s;if(!res.okFaces.has(f)||res.okFaces.get(f)>node.t)res.okFaces.set(f,node.t);}
     const dead=[];for(const [k,node] of seen)if(!ok.has(k))dead.push(node);res.deadEnds=dead.length;res.deadSample=dead.slice(0,400).map(d=>d.st);res.deadNodes=dead.slice(0,400);}
   if(win){const path=[];for(let x=win;x.prev;x=x.prev)path.unshift({act:x.act,st:x.st,t:x.t});res.path=path;res.time=win.t;}
   return res;}

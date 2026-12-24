@@ -1,0 +1,10 @@
+// Coins per level: base levels against the new ones, from the campaign's own maps.
+const S=require('./sim.js'),fs=require('fs');const c=require('./campaign.json');
+const read=f=>{const W=S.load(fs.readFileSync(f,'utf8'));const B=[...W.blocks.values()];const coins=B.reduce((n,b)=>n+((b.items||[]).filter?0:0),0);return {W,blocks:B.length};};
+const count=f=>{const L=fs.readFileSync(f,'utf8').split(/\r?\n/);const w=+L[0].split(' ')[0];let blocks=0,coins=0,up=0,on={};let last=null;for(const l of L.slice(3)){const t=l.trim().split(/\s+/);if(t.length<w)continue;const cells=t.slice(0,w),x=cells.filter(q=>q==='X').length;blocks+=x;let tok=t.slice(w);for(let i=0;i<tok.length;i++){const m=tok[i];if(/^[NEFBISGJ][IES]*$/.test(m)&&m[0]&&m.slice(1).includes('I')){const word=tok[i+1]||'';const r=word.match(/I([UDNSEW]+)/);if(r){coins+=r[1].length;up+=(r[1].match(/U/g)||[]).length;on[m[0]]=(on[m[0]]||0)+r[1].length;}i++;}}}return {blocks,coins,up,on};};
+module.exports=count;
+if(require.main===module){const rows=[];let n=120;for(const e of c){n++;const r=count(`../../maps/map${n}Uncompress.txt`);rows.push({n,id:e.new||'base '+e.base,base:e.base||0,...r});}
+const grp=(name,f)=>{const g=rows.filter(f);const s=k=>g.reduce((a,r)=>a+r[k],0);const v=g.map(r=>r.coins).sort((a,b)=>a-b);const d=g.map(r=>r.coins/r.blocks).sort((a,b)=>a-b);const on={};g.forEach(r=>{for(const k in r.on)on[k]=(on[k]||0)+r.on[k];});console.log(name.padEnd(26),g.length,'levels | coins per level mean',(s('coins')/g.length).toFixed(1),'median',v[v.length>>1],'| coins per block total',(s('coins')/s('blocks')).toFixed(2),'median',d[d.length>>1].toFixed(2),'| on top',Math.round(100*s('up')/s('coins'))+'%','| on',JSON.stringify(on));};
+const i=x=>rows.findIndex(r=>r.id===x);const a=i('base 16'),b=i('base 27'),f=i('base 36'),z=i('runway');
+for(const [nm,lo,hi] of [['early (1-15)',0,a-1],['pads (16-26)',a,b-1],['brittle (27-35)',b,f-1],['fire (36-47)',f,z]]){const I=r=>{const k=rows.indexOf(r);return k>=lo&&k<=hi;};grp('BASE '+nm,r=>r.base&&I(r));grp('NEW  '+nm,r=>!r.base&&I(r));}
+console.log(rows.slice(a,z+1).filter(r=>!r.base).map(r=>r.n+' '+r.id+' '+r.coins+'/'+r.blocks).join(' ; '));}

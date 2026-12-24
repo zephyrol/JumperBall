@@ -306,5 +306,45 @@
  "turnaround": [
   26,
   "Un pas par-dessus le bord d'un bloc friable isolé, trois fois (score provisoire)"
+ ],
+ "slowburn": [
+  16,
+  "Ligne droite de feu et de friable, rythme régulier et marge large"
+ ],
+ "flashpoint": [
+  26,
+  "La même idée, rythme irrégulier et marge serrée"
+ ],
+ "counttwo": [
+  12,
+  "Cinq feux en face tuent ; la clé est sur le chemin des feux par deux"
+ ],
+ "hotsteps": [
+  22,
+  "Murs de feu : refroidir sur le palier, choisir le mur de deux"
+ ],
+ "coolside": [
+  30,
+  "Huit feux de suite : passer par-dessous, sur des blocs suspendus"
+ ],
+ "firedrill": [
+  22,
+  "Course de 16 s : sauter un feu sur deux"
+ ],
+ "runway": [
+  32,
+  "Casser un bloc friable pour dégager le vol du jumper, puis arriver assez froid"
+ ],
+ "otherside": [
+  48,
+  "Quatre clés sous un plateau bordé de piques : trouver par où descendre (équivalent à Eye of the needle d'après l'auteur)"
+ ],
+ "cage": [
+  54,
+  "Cage sur six faces : prendre les clés avant de perdre les barres friables (score provisoire)"
+ ],
+ "everyway": [
+  70,
+  "Quinze pierres isolées : choisir la face d'où tomber, dix chutes dans cinq directions"
  ]
 }
