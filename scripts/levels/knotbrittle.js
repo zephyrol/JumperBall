@@ -1,0 +1,7 @@
+// One attempt: make five blocks of the Knot path brittle (seed = argv[2]) and solve with the slow-player model.
+const S=require('./sim.js');const L=require('./levels13.js').knot;const seed=+process.argv[2];let a=seed>>>0;const r=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+function raw(l,blocks){const g=new Map();for(const [x,y,z,t] of blocks)g.set(x+','+y+','+z,t);let o=`${l.w} ${l.d} ${l.h}\n${l.start[0]} ${l.start[2]} ${l.start[1]}\n${l.time}\n`;for(let y=0;y<l.h;y++){o+='\n';for(let z=0;z<l.d;z++){const c=[],t=[];for(let x=0;x<l.w;x++){const v=g.get(x+','+y+','+z);c.push(v?'X':'.');if(v)t.push(v);}o+=c.join(' ')+(t.length?' '+t.join(' '):'')+'\n';}}return o;}
+const idx=[];for(let i=3;i<L.blocks.length-1;i++)if(L.blocks[i][3][0]==='N')idx.push(i);const ch=new Set();const N=+(process.argv[3]||5);while(ch.size<N)ch.add(idx[Math.floor(r()*idx.length)]);
+const blocks=L.blocks.map((b,i)=>ch.has(i)?[b[0],b[1],b[2],'B'+b[3].slice(1)]:b);const W=S.load(raw(L,blocks));const res=S.solve(W,{cap:150000,react:0.3});
+if(!res.path||res.capped){console.log(JSON.stringify({seed,ok:false}));process.exit(0);}
+const all=W.items.filter(x=>x.type!=='K').every(x=>res.got.has(x.idx));console.log(JSON.stringify({seed,ok:true,moves:res.path.length,jumps:res.path.filter(p=>p.act==='J').length,items:all,brittle:[...ch],blocks}));

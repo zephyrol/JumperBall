@@ -224,8 +224,8 @@
   "Deux voies en descente : sauter d'abord, tremplin ensuite"
  ],
  "lift": [
-  20,
-  "12 s : ascenseur à tremplins, horloge à la descente"
+  15,
+  "Attendre sous un bloc friable pour tomber vers le haut"
  ],
  "slingshot": [
   15,
@@ -245,7 +245,7 @@
  ],
  "padmaze": [
   30,
-  "Sol à tremplins où la bonne direction est derrière soi"
+  "Sol à tremplins où la bonne direction est derrière soi ; trois cases friables hors de la route"
  ],
  "corkscrew": [
   20,
@@ -266,5 +266,45 @@
  "needle": [
   48,
   "Chaîne d'engagements sans retour jusqu'à la sortie enfermée ; l'auteur l'a trouvé très dur"
+ ],
+ "brittle1": [
+  9,
+  "Trois blocs friables au-dessus du vide, puis un bloc friable comme ascenseur (score à confirmer)"
+ ],
+ "bridge": [
+  12,
+  "Deux ponts friables, un pour l'aller, un pour le retour (score à confirmer)"
+ ],
+ "trapdoor": [
+  22,
+  "Deux trappes friables : la première rencontrée est la mauvaise (score à confirmer)"
+ ],
+ "knot": [
+  30,
+  "Grand chemin en 3D, quatre clés sur des faces cachées, cinq blocs friables (score à confirmer)"
+ ],
+ "tower": [
+  22,
+  "Trois étages, trois ascenseurs friables, trois clés cachées différemment"
+ ],
+ "demolition": [
+  28,
+  "Un bloc friable coupe le vol d'un tremplin ; deux clés, la passerelle est un leurre"
+ ],
+ "shortway": [
+  20,
+  "Pont friable vers la sortie verrouillée : le vrai chemin est dessous"
+ ],
+ "climbfall": [
+  30,
+  "Trois dalles reliées par rien : monter en attendant sous des blocs friables"
+ ],
+ "well": [
+  32,
+  "Pont, pont haut et sol : chute vers le haut, tremplin et descente sans retour, deux leurres"
+ ],
+ "turnaround": [
+  26,
+  "Un pas par-dessus le bord d'un bloc friable isolé, trois fois (score provisoire)"
  ]
 }
