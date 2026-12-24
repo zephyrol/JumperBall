@@ -223,6 +223,14 @@ Tutorial_uptr Menu::createTutorial(size_t level,
                 isUsingEnglish,
                 HintTutorial::Dismiss::OnJump
             ));
+        case TutorialKind::IceEdge:
+            return std::unique_ptr<Tutorial>(new HintTutorial(
+                movableObject,
+                {"Ice carries you", "round the edges!"},
+                {"La glace vous emporte", "autour des bords !"},
+                isUsingEnglish,
+                HintTutorial::Dismiss::OnFaceChange
+            ));
         case TutorialKind::JumpLength:
             return std::unique_ptr<Tutorial>(new HintTutorial(
                 movableObject,
