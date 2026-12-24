@@ -352,7 +352,7 @@
   "Choisir le moment où quitter la glissade (score provisoire)"
  ],
  "iceB": [
-  32,
+  28,
   "La glace emporte la balle autour du bord jusqu'à la clé (score provisoire)"
  ],
  "iceC": [
@@ -360,7 +360,39 @@
   "La glissade finit sur un friable qu'il faut quitter aussitôt (score provisoire)"
  ],
  "iceE": [
-  50,
+  52,
   "Un pont de deux planches à traverser deux fois, puis la même glissade mène ailleurs (score provisoire)"
+ ],
+ "cannon": [
+  34,
+  "Un seul jumper, plusieurs entrées  (score provisoire)"
+ ],
+ "dry": [
+  29,
+  "Huit pierres sans rien d'autre  (score provisoire)"
+ ],
+ "trips": [
+  26,
+  "Le même saut trois fois, trois arrivées différentes (score provisoire)"
+ ],
+ "slant": [
+  36,
+  "Des diagonales de feu qui deviennent droites vues d'une autre face (score provisoire)"
+ ],
+ "ricochet": [
+  44,
+  "Un jumper isolé à toucher de biais depuis des pierres en feu (score provisoire)"
+ ],
+ "rails": [
+  42,
+  "Un rail de glace vers des jumpers qui lancent dans le sens d'arrivée (score provisoire)"
+ ],
+ "lie": [
+  42,
+  "La sortie est près du départ, le chemin fait le tour des six faces (score provisoire)"
+ ],
+ "cool": [
+  32,
+  "Deux feux, une touche de glace, deux feux (score provisoire)"
  ]
 }
