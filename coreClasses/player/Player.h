@@ -119,7 +119,7 @@ class Player {
      * @param skinNumber between [0-4]
      */
     bool hasBoughtSkin(size_t skinNumber) const;
-    static constexpr unsigned int maxLevel = 324;
+    static constexpr unsigned int maxLevel = 328;
 
     template <typename T>
     static T readValue(std::istringstream& stream);

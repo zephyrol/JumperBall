@@ -10,7 +10,7 @@
 #include <map>
 #include <set>
 
-enum class TutorialKind { Movement, Keys, Jump, Faces, LookDown, Climb, SpikedEdges, Clocks, HiddenKey, JumpSpikes, ClockFirst, ClimbColumn, Race, NoRails, IceJump, JumpLength, HiddenAround, LostFace, ComeDown, ClimbAny, StepDown, UpDown, Sideways, RoundCorner, JumpDown, FallUp, LookBeforeJump, JumpEnd, WallJump, WallGap, UnderJump, FallUpAgain, Fence, CoinRush, Hurry, PadTrap, PadDirection, PadBackstop, PadWall, PadOrJump, PadUnder, PadIntro, HiddenExit, Brittle, WallFall, BrittleBridge, BrittleSkip, BrittleLift, BrittleRide, FireHeat, FireCool };
+enum class TutorialKind { Movement, Keys, Jump, Faces, LookDown, Climb, SpikedEdges, Clocks, HiddenKey, JumpSpikes, ClockFirst, ClimbColumn, Race, NoRails, IceJump, JumpLength, HiddenAround, LostFace, ComeDown, ClimbAny, StepDown, UpDown, Sideways, RoundCorner, JumpDown, FallUp, LookBeforeJump, JumpEnd, WallJump, WallGap, UnderJump, FallUpAgain, Fence, CoinRush, Hurry, PadTrap, PadDirection, PadBackstop, PadWall, PadOrJump, PadUnder, PadIntro, HiddenExit, Brittle, WallFall, BrittleBridge, BrittleSkip, BrittleLift, BrittleRide, FireHeat, FireCool, IceEdge };
 
 static const std::map<size_t, TutorialKind> tutorialLevels{
     {1, TutorialKind::Movement},
@@ -68,7 +68,8 @@ static const std::map<size_t, TutorialKind> tutorialLevels{
     {226, TutorialKind::FireHeat},
     {228, TutorialKind::FireCool},
     {242, TutorialKind::Hurry},
-    {259, TutorialKind::IceJump}
+    {259, TutorialKind::IceJump},
+    {262, TutorialKind::IceEdge}
 };
 
 // Levels on which the hint "The exit is on another face!" can appear (the first 60 of the campaign).
@@ -77,6 +78,6 @@ static constexpr size_t exitFaceHintLastLevel = 180;
 // Levels of that range where the exit hints are switched off (a race where the locked exit lies on the way).
 static const std::set<size_t> exitFaceHintExcludedLevels{146, 164, 173, 199, 242};
 // Later levels where the exit hints are switched on again (a hidden key: the player must be told one is missing).
-static const std::set<size_t> exitFaceHintExtraLevels{195, 201, 209, 224, 225, 227, 237, 244, 245, 246, 257, 307};
+static const std::set<size_t> exitFaceHintExtraLevels{195, 201, 209, 224, 225, 227, 237, 244, 245, 246, 257, 260, 262, 277, 278, 311};
 
 #endif  // TUTORIALLEVELS_H
