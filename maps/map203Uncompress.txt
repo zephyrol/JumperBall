@@ -34,13 +34,13 @@
 
 . . . . .
 . . X . . E D
-. . X . . S E
+. . X . . SI IU E
 . . X . . SI KE D
 . . X . . S E
 . . X . . SI KD E
 . . X . . S DW
 . . X . . S DEW
-. . X . . SI KW U
+. . X . . SI IEKW U
 . . X . . S UE
 . . X . . NI CU
 . . X . . NI ID

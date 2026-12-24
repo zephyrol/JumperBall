@@ -32,9 +32,9 @@
 . . X . . . . B
 . . X . . . . SI IU EW
 . . X . . . . B
+. . X . . . . BI ID
 . . X . . . . B
-. . X . . . . B
-. . X . . . . S EW
+. . X . . . . SI IU EW
 . . X . . . . S SEW
 . . . . . . .
 

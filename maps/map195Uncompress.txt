@@ -1,6 +1,6 @@
 7 9 10
 3 7 1
-150
+105
 
 . . . . . . .
 . . . . . . .
@@ -17,8 +17,8 @@
 . . . . . . .
 . . . . . . .
 . X X X X X . S SNW S SN S N S SN S SNE
-. . . X . . . S EW
-. . . X . . . S EW
+. . . X . . . SI IU EW
+. . . X . . . SI IU EW
 . . . X . . . S SEW
 . . . . . . .
 
@@ -86,7 +86,7 @@
 . . . . . . .
 . . . . . . .
 . . . . . . .
-. X X X X X . E U S N S N S N SI IU E
+. X X X X X . E U SI CU N S N S N SI IU E
 . . . . . . .
 . . . . . . .
 . . . . . . .

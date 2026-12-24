@@ -26,7 +26,7 @@
 . . . . .
 . . . . .
 . . . . .
-. X X X . S NW S N S NE
+. X X X . SI IS NW S N S NE
 . . . . .
 . . . . .
 . . . . .
@@ -75,7 +75,7 @@
 . . . . .
 . . . . .
 . . . . .
-. X X X . SI IU NW E U S NE
+. X X X . SI IU NW E U SI IU NE
 . X X X . SI KS W N S E
 . . . . .
 . . . . .

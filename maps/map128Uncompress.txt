@@ -16,9 +16,9 @@
 
 . . . . . . . . .
 . . . . X . . . . E U
-. . . . X . . . . S EW
+. . . . X . . . . SI ID EW
 . . X . X X X . . SI IU NEW S W S NS SI KU NSE
-. . X X X . . . . S SW S NS S E
+. . X X X . . . . S SW SI IU NS S E
 . . . . X . . . . S EW
 . . . . X X X X . S W S NS SI IU NS SI KU NSE
 . . . . X . . . . S EW

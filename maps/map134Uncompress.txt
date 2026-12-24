@@ -19,13 +19,13 @@
 . . X . . SI KU NEW
 . X X . . SI IU NSW S E
 . . X . . S UEW
-. . X . . S EW
+. . X . . SI IU EW
 . . X . . S UEW
 . . X . . E U
 . . X X . S W SI CU NSE
 . . X . . S UEW
 . . X . . S EW
-. . X . . S SEW
+. . X . . SI ID SEW
 . . . . .
 
 . . . . .

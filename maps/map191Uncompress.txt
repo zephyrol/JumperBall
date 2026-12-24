@@ -32,7 +32,7 @@
 . . . . . . . . . . . .
 . X . . X X X . . . . . E U NI IU J U N
 . X . . X X X . . X X . N J U N J U N NI KU
-. X X . X X X . . X X . NI IU J U N N NI IU J U N
+. X X . X X X . . X X . NI IU J U NI ID N NI IU J U N
 . . . . . . . . . . . .
 
 . . . . . . . . . . . .

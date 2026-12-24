@@ -20,10 +20,10 @@
 . . . . . . .
 . . X X X . . S NW SI KU NS S NE
 . . X . X . . B B
-. . X . X . . B BI CU
+. . X . X . . BI ID BI CU
 . . X . X . . B B
 . . X X X . . S W E U S E
-. . X . X . . S SEW SI IU SEW
+. . X . X . . SI IU SEW SI IU SEW
 . . . . . . .
 
 . . . . . . .

@@ -29,15 +29,15 @@
 . X . . . . . J U
 . . . . . . .
 . . X . . . . J U
-. X X X X X . S NSW N J U S NS E U
+. X X X X X . S NSW N J U SI IU NS E U
 . . X . . . . S UEW
 . . X . . . . SI IU EW
 . . X . . . . S EW
 . . X . . . . J U
+. . X . . . . SI ID EW
 . . X . . . . S EW
 . . X . . . . S EW
-. . X . . . . S EW
-. . X . . . . S EW
+. . X . . . . SI IU EW
 . . X . . . . S SEW
 . . . . . . .
 . . . . . . .

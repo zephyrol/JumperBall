@@ -22,7 +22,7 @@
 
 . . . . . . . . .
 . . . X . . . . . SI CU NEW
-. . . X X X X . . S W S NS S NS SI KS NE
+. . . X X X X . . S W S NS SI IU NS SI KS NE
 . X X X . . . . . N N N
 . X . . . . . . . N
 . X . . . . . . . N
@@ -42,8 +42,8 @@
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
-. X . . . . . . . SI IN EW
-. X . . . . . . . S EW
+. X . . . . . . . SI INU EW
+. X . . . . . . . SI IU EW
 . X . . . . . . . S SEW
 . . . . . . . . .
 

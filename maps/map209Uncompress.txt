@@ -38,7 +38,7 @@
 . . . . . . . .
 . . . . . . . .
 . . X . . . . . S NEW
-. . X X X X X . SI CD W BI IU B B E U
+. . X X X X X . SI CD W BI IU BI ID BI IU E U
 . . X . . . . . SI KD EW
 . . X . . . . . S EW
 . . X . . . . . SI KU EW

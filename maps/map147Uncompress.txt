@@ -14,14 +14,14 @@
 . . . . . . . . .
 . . . . . . . . .
 . X X X X X X X . S NW S N S N SI IU N S N S N S NE
-. X X X X X X X . S W N N E U N N S E
+. X X X X X X X . S W N N E U NI IU N S E
 . X X X X X X X . SI KU SW S S S S S S S S S S SI IU SE
 . . . . . . . . .
 
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
-. . X . . . X . . S NSW S NSE
+. . X . . . X . . S NSW SI IW NSE
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
@@ -29,7 +29,7 @@
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .
-. X X . . . X . . SI CU NSW S NS SI IW NSE
+. X X . . . X . . SI CU NSW SI IU NS SI IW NSE
 . . . . . . . . .
 . . . . . . . . .
 . . . . . . . . .

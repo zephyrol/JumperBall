@@ -26,7 +26,7 @@
 . . . . . . .
 . . . . . . .
 . . . . . . .
-. X X X X X . S NW S N S N S N SI CS NE
+. X X X X X . S NW S N SI IS N S N SI CS NE
 . . . . . . .
 . . . . . . .
 . . . . . . .
@@ -76,7 +76,7 @@
 . . . . . . .
 . . . . . . .
 . X X X X X . S NW S N E U S N SI IU NE
-. X X X X X . S W N N N S E
+. X X X X X . S W NI IU N N S E
 . . . . . . .
 . . . . . . .
 . . . . . . .

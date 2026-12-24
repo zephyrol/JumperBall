@@ -29,13 +29,13 @@
 . . . . . .
 . . . . . .
 . . . . . .
-. X X X X . NI IU N NI KU N
+. X X X X . NI IU N NI KU NI IE
 . X X X X . N N N N
 . X X X X . S U SI KD U SI CD U S U
 . X X X X . S U S U S U S U
-. X X X X . N J U N N
-. X X X X . NI IU N N N
-. X X X X . N N N E U
+. X X X X . N J U NI IU N
+. X X X X . NI IU N N NI IU
+. X X X X . N NI IS N E U
 . . . . . .
 
 . . . . . .

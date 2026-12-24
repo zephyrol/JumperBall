@@ -51,7 +51,7 @@
 . . X . . . . . . S NEW
 . . X . . . . . . S EW
 . . X X . X . . . S W J U SI KU NSW
-. . X . . . . . . S SEW
+. . X . . . . . . SI IU SEW
 . . . . . . . . .
 
 . . . . . . . . .
@@ -61,7 +61,7 @@
 . . . . . . . . .
 . . . . . . . . .
 . . X X X X X . . S NW S NS SI IU NS S NS S NE
-. . . . . . X . . S EW
+. . . . . . X . . SI ID EW
 . . . . . . X . . SI KU EW
 . . . . . . X . . B
 . . . . . . X . . SI CU SEW
