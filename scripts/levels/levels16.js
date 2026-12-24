@@ -3,7 +3,7 @@ const L={};
 L.iceA={name:"Last call",w:8,d:8,h:4,start:[1,2,6],time:75,tier:'I',zone:'ice',
  intent:"Two slides that end over nothing. The last ice block is the only one from which a jump reaches the far side: one block too early and the ball drops on the stone below, too late and it is carried round the end and back underneath. Both cost only time. The stone below the first slide is the exit, so once the key is taken the early jump is the right one.",
  blocks:[[5,0,1,'NI CU'],[1,0,2,'E U'],[1,2,1,'SI ID N'],[2,2,1,'I'],[3,2,1,'II IU'],[4,2,1,'I'],[6,2,1,'NI KUIS'],[1,2,3,'I'],[1,2,4,'II IU'],[1,2,5,'I'],[1,2,6,'N']]};
-L.iceB={name:"Round the corner",w:6,d:7,h:4,start:[2,1,4],time:70,tier:'I',zone:'ice',
+L.iceB={name:"Carried away",w:6,d:7,h:4,start:[2,1,4],time:70,tier:'I',zone:'ice',
  intent:"The key hangs on the far side of the ice block in front of the start, and a slide round that block takes it whichever way it goes. The ball then has to leave the ice by a jump, and the jump follows the direction of the slide: over the top or round the side do not lead to the same place.",
  blocks:[[1,0,1,'NI ID'],[2,0,1,'I'],[4,0,3,'NI IU'],[2,1,3,'II KN'],[2,1,4,'NI ID'],[4,1,5,'NI CW'],[3,2,1,'E N'],[2,2,2,'II IU'],[4,2,5,'I']]};
 L.iceC={name:"Thin ice",w:7,d:7,h:5,start:[3,3,5],time:130,tier:'I',zone:'ice',

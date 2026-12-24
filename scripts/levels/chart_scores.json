@@ -394,5 +394,13 @@
  "cool": [
   32,
   "Deux feux, une touche de glace, deux feux (score provisoire)"
+ ],
+ "frame": [
+  24,
+  "Un anneau de jumpers  (score provisoire)"
+ ],
+ "wall": [
+  32,
+  "Le même chemin trois fois, les murs friables s'ouvrent l'un après l'autre (score provisoire)"
  ]
 }
