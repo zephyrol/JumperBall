@@ -60,24 +60,24 @@ static const std::map<size_t, TutorialKind> tutorialLevels{
     {183, TutorialKind::Fence},
     {185, TutorialKind::PadTrap},
     {187, TutorialKind::PadDirection},
-    {199, TutorialKind::Hurry},
-    {207, TutorialKind::Brittle},
-    {208, TutorialKind::BrittleRide},
-    {209, TutorialKind::BrittleBridge},
-    {210, TutorialKind::BrittleLift},
-    {229, TutorialKind::FireHeat},
-    {231, TutorialKind::FireCool},
-    {246, TutorialKind::Hurry},
-    {264, TutorialKind::IceJump},
-    {267, TutorialKind::IceEdge}
+    {200, TutorialKind::Hurry},
+    {208, TutorialKind::Brittle},
+    {209, TutorialKind::BrittleRide},
+    {210, TutorialKind::BrittleBridge},
+    {211, TutorialKind::BrittleLift},
+    {231, TutorialKind::FireHeat},
+    {233, TutorialKind::FireCool},
+    {248, TutorialKind::Hurry},
+    {266, TutorialKind::IceJump},
+    {269, TutorialKind::IceEdge}
 };
 
 // Levels on which the hint "The exit is on another face!" can appear (the first 60 of the campaign).
 static constexpr size_t exitFaceHintFirstLevel = 121;
 static constexpr size_t exitFaceHintLastLevel = 180;
 // Levels of that range where the exit hints are switched off (a race where the locked exit lies on the way).
-static const std::set<size_t> exitFaceHintExcludedLevels{146, 164, 173, 199, 246};
+static const std::set<size_t> exitFaceHintExcludedLevels{146, 164, 173, 200, 248};
 // Later levels where the exit hints are switched on again (a hidden key: the player must be told one is missing).
-static const std::set<size_t> exitFaceHintExtraLevels{195, 201, 203, 205, 211, 222, 227, 228, 230, 239, 241, 248, 249, 250, 256, 262, 265, 267, 272, 279, 281, 285, 286, 319};
+static const std::set<size_t> exitFaceHintExtraLevels{195, 198, 202, 204, 206, 212, 223, 225, 229, 230, 232, 241, 243, 250, 251, 252, 258, 264, 267, 269, 274, 281, 283, 287, 288, 321};
 
 #endif  // TUTORIALLEVELS_H
