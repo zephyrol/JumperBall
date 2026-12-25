@@ -212,7 +212,7 @@
   "Un tremplin, deux destinations selon l'approche"
  ],
  "padplaza": [
-  16,
+  19,
   "Place à trois tremplins vers trois îles"
  ],
  "launchwall": [
@@ -228,7 +228,7 @@
   "Attendre sous un bloc friable pour tomber vers le haut"
  ],
  "slingshot": [
-  15,
+  19,
   "Tremplins sous des dalles, chutes vers le haut"
  ],
  "overunder": [
@@ -240,11 +240,11 @@
   "Sol 5×5 semé de piques : tout est visible"
  ],
  "cascade": [
-  22,
+  18,
   "Descentes à sens unique : l'ordre compte"
  ],
  "padmaze": [
-  30,
+  26,
   "Sol à tremplins où la bonne direction est derrière soi ; trois cases friables hors de la route"
  ],
  "corkscrew": [
@@ -296,11 +296,11 @@
   "Pont friable vers la sortie verrouillée : le vrai chemin est dessous"
  ],
  "climbfall": [
-  30,
+  26,
   "Trois dalles reliées par rien : monter en attendant sous des blocs friables"
  ],
  "well": [
-  32,
+  28,
   "Pont, pont haut et sol : chute vers le haut, tremplin et descente sans retour, deux leurres"
  ],
  "turnaround": [
@@ -332,7 +332,7 @@
   "Course de 16 s : sauter un feu sur deux"
  ],
  "runway": [
-  32,
+  28,
   "Casser un bloc friable pour dégager le vol du jumper, puis arriver assez froid"
  ],
  "otherside": [
@@ -388,7 +388,7 @@
   "Un rail de glace vers des jumpers ; bien plus dur que la base 64 selon l'auteur"
  ],
  "lie": [
-  42,
+  40,
   "La sortie est près du départ, le chemin fait le tour des six faces (score provisoire)"
  ],
  "cool": [
@@ -396,7 +396,7 @@
   "Le même feu à l'aller et au retour, la clé sur la glace (score provisoire)"
  ],
  "frame": [
-  24,
+  18,
   "Un anneau de jumpers  (score provisoire)"
  ],
  "wall": [
