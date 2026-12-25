@@ -60,7 +60,7 @@
 . . X . . S EW
 . . X . . SI KD EW
 . . X . . SI IU EW
-. . X . . S EWD
+. . X . . S EW
 . . . . .
 . . . . .
 . . . . .

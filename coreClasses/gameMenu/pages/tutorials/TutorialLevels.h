@@ -78,6 +78,6 @@ static constexpr size_t exitFaceHintLastLevel = 180;
 // Levels of that range where the exit hints are switched off (a race where the locked exit lies on the way).
 static const std::set<size_t> exitFaceHintExcludedLevels{146, 164, 173, 200, 248};
 // Later levels where the exit hints are switched on again (a hidden key: the player must be told one is missing).
-static const std::set<size_t> exitFaceHintExtraLevels{195, 198, 202, 204, 206, 212, 223, 225, 229, 230, 232, 241, 243, 250, 251, 252, 258, 264, 267, 269, 274, 281, 283, 287, 288, 321};
+static const std::set<size_t> exitFaceHintExtraLevels{195, 198, 202, 205, 206, 212, 223, 225, 229, 230, 232, 241, 243, 250, 251, 252, 258, 264, 267, 269, 279, 281, 283, 287, 288, 321};
 
 #endif  // TUTORIALLEVELS_H
