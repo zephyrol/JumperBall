@@ -47,7 +47,7 @@ L.well={name:'The well',w:7,d:14,h:7,start:[3,3,7],time:150,tier:'F',
   [2,3,2,'BI KU'],
   ...[2,3,4,5,6,7,8,9].map(z=>[2,1,z,z===6?'NI IU':'N']),[2,1,10,'E U']]};
 // ---- the author's idea: on a lone brittle block, one step over its edge changes face before it falls
-L.turnaround={name:'Turnaround',w:10,d:15,h:8,start:[2,6,13],time:120,tier:'F',
+L.turnaround={lift:true,name:'Turnaround',w:10,d:15,h:8,start:[2,6,13],time:120,tier:'F',
  intent:"The author's idea, used three times. Each platform ends on a low wall whose top is spiked, with a lone brittle block one jump beyond it, over the void. The ball jumps over the wall onto the brittle block; there is time for exactly one step, over its far edge onto its side. On that face 'down' points back: when the block gives way, the ball falls back onto the far face of the wall, which cannot be reached any other way. It then rolls sideways along that face (a key on it) to the wall's other end, and down onto the next platform. North, then east, then north again, where the last wall leads down onto the exit. Standing still on a brittle block drops the ball into the void, as does anything but that one step. Guard spikes on the platforms.",
  blocks:rails([[2,6,13,'N'],[2,6,12,'N'],[2,6,11,'N'],[2,6,10,'S U'],[3,6,10,'SI KN U'],[4,6,10,'S U'],[4,5,10,'N'],[2,6,9,'B'],
   [4,4,9,'N'],[5,4,9,'NI IU'],[6,4,9,'N'],[7,4,9,'S U'],[7,4,8,'SI KE U'],[7,4,7,'S U'],[7,3,7,'N'],[8,4,9,'B'],

@@ -35,6 +35,10 @@ function darkPos(e,t){const T=2*3.2/G;const n=Math.floor(t/T),tc=t-n*T;const tra
   const mp=(Math.floor(nb/e.len)%2===0)?(nb%e.len)*2+rem:e.len*2-((nb%e.len)*2+rem);return add(add(e.base,V[e.dir],y),V[e.mv],mp);}
 const thornPos=(e,t)=>add(e.base,V[e.mv],e.len*(1-Math.cos(Math.PI*t))/2);
 // env: {timed:bool, ghostOn(period,t), margin}
+// The game casts the position to unsigned int: between -1 and 0 it gives 0, so a ball passing at -1 lands on a block at 0.
+// Below -1 the result matches no block. trueCell=false gives the geometric cell instead (to find the levels the cast affects).
+const mode={trueCell:true};
+const cell=v=>{const w=v+0.5;if(!mode.trueCell)return Math.floor(w);return w<=-1?-999:Math.trunc(w)+0;};
 function makeSim(W){
   const allKeys=(1<<W.nKeys)-1;
   function exists(st,k,t,env){const b=W.blocks.get(k);if(!b)return false;if(b.bi>=0&&(st.gone>>b.bi&1))return false;if(b.typ==='G')return env.ghostOn(b.period,t);return true;}
@@ -72,12 +76,12 @@ function makeSim(W){
       if(shock===null||tau<=t1)x=evalX(tau,D,T);else x=evalX(t1,D,T)-(evalX(t2+tau-t1,D,T)-evalX(t2,D,T));
       const y=v0y*tau-G*tau*tau/2;const c=add(add(p,V[s],0.5+R+y),V[l],x);
       if(!sample(ctx,c,true))return true;
-      if(tau>3.2/G){const u=add(add(p,V[s],0.5+y),V[l],x).map(v=>Math.floor(v+0.5));
+      if(tau>3.2/G){const u=add(add(p,V[s],0.5+y),V[l],x).map(cell);
         if(ex(ctx,u)){cool(ctx,tr);st.p=u;arrive(ctx);return true;}}
       if(tr>8){ctx.dead='out';return true;}}}
   function fall(ctx){const st=ctx.st,{p,s}=st;leave(ctx);const dt=1/90,t0=ctx.t;
     for(let k=1;;k++){const tr=k*dt,tau=tr*SPD;ctx.t=t0+tr;const y=-G*tau*tau/2;const c=add(p,V[s],0.5+R+y);if(!sample(ctx,c,true))return;
-      const u=add(p,V[s],0.5+y).map(v=>Math.floor(v+0.5));if(K(u)!==K(p)&&ex(ctx,u)){cool(ctx,tr);st.p=u;arrive(ctx);return;}
+      const u=add(p,V[s],0.5+y).map(cell);if(K(u)!==K(p)&&ex(ctx,u)){cool(ctx,tr);st.p=u;arrive(ctx);return;}
       if(K(u)===K(p)&&k>3&&ex(ctx,u)){ /* block came back under us (ghost) */ arrive(ctx);return;}
       if(tr>8){ctx.dead='out';return;}}}
   function arrive(ctx){const st=ctx.st;if(++ctx.depth>40){ctx.dead='loop';return;}
@@ -174,7 +178,7 @@ function replay(W,path,opt={}){const sim=makeSim(W);const tick=0.05,limit=opt.li
 function fallOnly(sim,W,st,t,env){ // emulate fall via a fake brittle-less wait: use step 'W' with bt trick is unsafe; do it by marking ghost path
   const env2={...env,timed:false,margin:env.margin,ghostOn:env.ghostOn};const r=sim.step(st,'W',t,{...env,timed:false,_t:true,ghostOn:(per,tt)=>env.ghostOn(per,tt)});return r;}
 function load(text){let m;try{m=parse(text);}catch(e){const tk=text.split(/\s+/).filter(Boolean);for(let i=0;i<400;i++){tk.pop();try{m=parse(tk.join(' '));break;}catch(e2){}}if(!m)throw e;}return build(m);}
-module.exports={load,build,solve,replay,makeSim,K,V,DCH};
+module.exports={mode,load,build,solve,replay,makeSim,K,V,DCH};
 if(require.main===module){const fs=require('fs');const dir=process.argv[2];const from=+process.argv[3]||1,to=+process.argv[4]||120;
   for(let i=from;i<=to;i++){const W=load(fs.readFileSync(`${dir}/map${i}Uncompress.txt`,'utf8'));const t0=Date.now();const r=solve(W,{cap:+process.argv[5]||150000});
     const coins=W.items.filter(x=>x.type!=='K');const missing=coins.filter(x=>!r.got.has(x.idx)).length;let rp='';

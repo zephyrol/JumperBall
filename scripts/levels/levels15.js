@@ -6,7 +6,7 @@ L.otherside={name:"The other side",w:8,d:8,h:3,start:[4,1,6],time:150,tier:'F',
 L.cage={name:"Broken cage",w:5,d:5,h:8,start:[2,1,2],time:150,tier:'F',
  intent:"What is left of a cage three blocks wide, played on all six faces. Four keys, two brittle bars, and the exit on a corner just above the start. Two of the keys sit on the same top corner. The keys can be picked up in many orders, but only two orders leave a bar standing when it is needed. Fire on some of the corners decides where the ball can stop and turn.",
  blocks:[[2,1,2,'N'],[1,2,1,'S U'],[2,2,1,'S N'],[3,2,1,'E N'],[1,2,2,'F'],[3,2,2,'J S'],[1,2,3,'J U'],[2,2,3,'NI CD'],[3,2,3,'NI IE'],[3,3,1,'S EW'],[3,3,3,'S W'],[2,4,1,'S EU'],[1,4,2,'S EW'],[3,4,2,'NI KD'],[1,4,3,'S W'],[2,4,3,'S U'],[3,4,3,'NI IE'],[1,5,1,'BI IU'],[3,5,1,'SI KUE N'],[1,5,3,'FI KW'],[3,5,3,'S EN'],[1,6,2,'FI IU'],[3,6,2,'B'],[1,6,3,'SI CU W'],[2,6,3,'NI IU'],[3,6,3,'F']]};
-L.everyway={name:"Every way down",w:8,d:10,h:7,start:[3,4,8],time:180,tier:'F',
+L.everyway={lift:true,name:"Every way down",w:8,d:10,h:7,start:[3,4,8],time:180,tier:'F',
  intent:"Fifteen stones, most of them touching nothing, and often no way on but to fall. The ball falls towards the block it stands on, so the face it leaves from decides the direction: five different ones are used. Several falls cannot be undone, and a key left behind them is lost. Two of the stones on the way are on fire, where there is no time to look around.",
  blocks:[[4,0,3,'N'],[3,0,5,'FI IU'],[5,0,6,'N'],[6,1,2,'F'],[1,1,3,'E W'],[4,1,3,'JI IU N'],[6,2,2,'NI KN'],[3,2,6,'SI IS D'],[6,2,6,'JI KNCU D'],[6,3,1,'NI IS'],[3,3,6,'N'],[3,3,7,'BI KW'],[3,4,8,'N'],[4,5,3,'NI KDCE'],[6,5,3,'JI IE D']]};
 module.exports=L;

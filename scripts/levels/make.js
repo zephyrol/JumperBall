@@ -1,6 +1,8 @@
 const fs=require('fs');const J=require('./jbmap.js');const S=require('./sim.js');
-const file=process.argv[2],L=require(file);const outDir=process.argv[3]==='-'?null:process.argv[3];const only=process.argv.slice(4);
-function raw(l,blocks){const g=new Map();for(const [x,y,z,t] of blocks){const k=x+','+y+','+z;if(g.has(k))throw new Error('dup block '+k);if(x<1||y<0||z<1||x>=l.w-1||z>=l.d-1||y>=l.h)throw new Error('block out of margins '+k);g.set(k,t);}
+const file=process.argv[2],L=require.main===module?require(file):null;const outDir=process.argv[3]==='-'?null:process.argv[3];const only=process.argv.slice(4);
+// lift: raise the whole level by one. Needed when a ball can pass at height -1, which the game reads as 0 (see castcheck.js)
+function raw(l,blocks){if(l.lift){blocks=(blocks||l.blocks).map(([x,y,...r])=>[x,y+1,...r]);l={...l,lift:false,h:l.h+1,start:[l.start[0],l.start[1]+1,l.start[2]],blocks};}
+  const g=new Map();for(const [x,y,z,t] of blocks){const k=x+','+y+','+z;if(g.has(k))throw new Error('dup block '+k);if(x<1||y<0||z<1||x>=l.w-1||z>=l.d-1||y>=l.h)throw new Error('block out of margins '+k);g.set(k,t);}
   if(l.start.some(v=>v<1)||l.time<1)throw new Error('start coordinate or time below 1: the compressed format writes 0 as nothing, and the ball would start elsewhere');
   let o=`${l.w} ${l.d} ${l.h}\n${l.start[0]} ${l.start[2]} ${l.start[1]}\n${l.time}\n`;
   for(let y=0;y<l.h;y++){o+='\n';for(let z=0;z<l.d;z++){const cells=[],toks=[];for(let x=0;x<l.w;x++){const t=g.get(x+','+y+','+z);cells.push(t?'X':'.');if(t)toks.push(t);}o+=cells.join(' ')+(toks.length?' '+toks.join(' '):'')+'\n';}}
